@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan & Simulasi ASAS Ganjil - Bahasa Sunda Kelas 3 SD</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- KaTeX via CDN (Auto-render) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .batik-pattern {
+      background-color: #065f46;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px), radial-gradient(rgba(251, 191, 36, 0.15) 1.5px, #065f46 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Top Header -->
+  <header class="batik-pattern text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center shadow-inner font-display font-extrabold text-xl shrink-0 border-2 border-amber-200">
+          ᮞᮥ
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-tight">
+              Bahasa Sunda Kelas 3 SD
+            </h1>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              ASAS Ganjil 2026/2027
+            </span>
+          </div>
+          <p class="text-xs text-emerald-100/90 hidden sm:block">
+            30 Soal Lengkap Sesuai Kisi-Kisi • 15 Pilihan Ganda, 10 Isian, 5 Esai
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="openSilabusModal()" title="Lihat Pemetaan Kisi-Kisi & Materi"
+          class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition border border-white/15">
+          <span>📚</span>
+          <span class="hidden md:inline">Kisi-Kisi & Materi</span>
+        </button>
+
+        <button type="button" onclick="copyFullHTML()" title="Salin seluruh kode HTML ke clipboard"
+          class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition border border-white/15">
+          <span>📋</span>
+          <span class="hidden sm:inline">Copy HTML</span>
+        </button>
+
+        <button type="button" onclick="downloadFullHTML()" title="Unduh file index.html mandiri"
+          class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+          <span>⬇️</span>
+          <span class="hidden sm:inline">Unduh index.html</span>
+        </button>
+
+        <button type="button" onclick="openResetModal()" title="Reset progres belajar"
+          class="px-3 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <span>🔄</span>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+
+        <button type="button" onclick="openApiKeyModal()" id="btn-api-settings" title="Pengaturan Gemini API Key"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm transition border border-white/15 relative" aria-label="Pengaturan API Key">
+          ⚙️
+          <span id="api-status-dot" class="w-2.5 h-2.5 rounded-full bg-rose-400 absolute -top-0.5 -right-0.5 border border-emerald-900"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-bar: Mode Switcher & Exam Timer -->
+    <div class="bg-emerald-950/60 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Mode Toggle -->
+        <div class="flex items-center bg-emerald-950/80 p-1 rounded-xl border border-white/10">
+          <button type="button" id="tab-practice" onclick="switchMode('practice')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-amber-400 text-emerald-950 shadow-sm">
+            <span>🎯</span> Mode Latihan (Set 1)
+          </button>
+          <button type="button" id="tab-exam" onclick="switchMode('exam')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-emerald-100 hover:text-white">
+            <span>⏱️</span> Simulasi Ujian (Set 2)
+          </button>
+        </div>
+
+        <!-- Status / Timer / Finish Exam -->
+        <div class="flex items-center gap-3">
+          <div id="practice-progress-badge" class="text-xs text-emerald-100 font-medium">
+            Terjawab: <span id="header-answered-count" class="font-bold text-amber-300">0</span> / 30 Soal
+          </div>
+
+          <div id="exam-controls" class="hidden flex items-center gap-2.5">
+            <div class="px-3 py-1 rounded-xl bg-rose-950/90 border border-rose-400/40 text-amber-300 font-mono text-sm font-bold flex items-center gap-1.5">
+              <span>⏳</span>
+              <span id="exam-timer-display">60:00</span>
+            </div>
+            <button type="button" id="btn-submit-exam" onclick="openSubmitExamModal()"
+              class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold shadow transition">
+              Selesai & Kumpulkan Ujian
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Results Summary View (Hidden by default, shown when Exam finishes or Summary clicked) -->
+    <section id="results-view" class="hidden fade-in space-y-6"></section>
+
+    <!-- Quiz Active View -->
+    <div id="quiz-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left / Main Column: Question Card -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Stimulus Card (if applicable for current question) -->
+        <div id="stimulus-container" class="hidden bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden fade-in"></div>
+
+        <!-- Question Card -->
+        <article id="question-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7 fade-in">
+          <!-- Top Meta Bar (NO indicator text shown here before answering!) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-display font-extrabold text-sm">
+                Soal No. 1
+              </span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+                Pilihan Ganda
+              </span>
+              <span id="q-theme-badge" class="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/70 text-xs font-semibold">
+                Tema 1: Kawih & Perasaan
+              </span>
+            </div>
+
+            <button type="button" onclick="openTutorPanel()"
+              class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition">
+              <span>🤖</span> Tanya Tutor AI
+            </button>
+          </div>
+
+          <!-- Question Text -->
+          <div id="q-prompt" class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed mb-6"></div>
+
+          <!-- Interactive Answer Area (MC / Short Answer / Essay) -->
+          <div id="q-answer-area" class="space-y-3"></div>
+
+          <!-- Post-Answer Feedback & Indicator + Theory Box (Hidden before answering in Practice mode, hidden during Exam) -->
+          <div id="q-feedback-area" class="hidden mt-6 space-y-4 fade-in"></div>
+
+          <!-- Bottom Navigation Buttons -->
+          <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button type="button" id="btn-prev" onclick="navigateQuestion(-1)"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 text-sm font-bold flex items-center gap-1.5 transition">
+              <span>←</span> Sebelumnya
+            </button>
+
+            <button type="button" id="btn-view-report" onclick="showResultsSummary()"
+              class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
+              📊 Lihat Rapor & Pembahasan
+            </button>
+
+            <button type="button" id="btn-next" onclick="navigateQuestion(1)"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+              <span>Selanjutnya</span> <span>→</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Column: Question Map & Mini Stats -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+        <!-- Navigator Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-extrabold text-slate-800 text-sm uppercase tracking-wider">
+              Peta Navigasi Soal (30)
+            </h2>
+            <span id="nav-mode-label" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+              Set 1 • Latihan
+            </span>
+          </div>
+
+          <!-- Section 1: PG 1-15 -->
+          <div class="mb-3.5">
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+              I. Pilihan Ganda (No. 1–15)
+            </p>
+            <div id="nav-grid-pg" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- Section 2: Isian 16-25 (Kisi No. 21-30) -->
+          <div class="mb-3.5">
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+              II. Isian Singkat (No. 16–25)
+            </p>
+            <div id="nav-grid-isian" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- Section 3: Esai 26-30 (Kisi No. 31-35) -->
+          <div>
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+              III. Uraian / Esai (No. 26–30)
+            </p>
+            <div id="nav-grid-esai" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- Legend -->
+          <div id="nav-legend" class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Benar/Dinilai</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Perlu Perbaikan</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Belum</span>
+          </div>
+
+          <button type="button" onclick="showResultsSummary()"
+            class="mt-4 w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+            <span>📈</span> Lihat Rekap Nilai & Grafik Tema
+          </button>
+        </div>
+
+        <!-- Mini Kamus Sunda-Indonesia Card -->
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-2xl border border-amber-200/80 p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-base">💡</span>
+            <h3 class="font-display font-extrabold text-amber-900 text-xs uppercase tracking-wider">
+              Kamus Alit Bahasa Sunda
+            </h3>
+          </div>
+          <ul class="text-xs text-amber-950/90 space-y-1.5 leading-relaxed">
+            <li>• <strong>Hariwang / Guligah</strong> = Gelisah / khawatir</li>
+            <li>• <strong>Padalisan</strong> = Baris dalam puisi/kawih</li>
+            <li>• <strong>Kecap Pananya</strong> = Kata tanya (<em>saha, iraha, naon</em>)</li>
+            <li>• <strong>Kecap Rajékan Dwimurni</strong> = Kata ulang utuh (<em>buku-buku</em>)</li>
+            <li>• <strong>Sauyunan / Sabilulungan</strong> = Gotong royong / rukun</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== TUTOR AI DRAWER / MODAL ==================== -->
+  <div id="tutor-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between">
+      <!-- Tutor Header -->
+      <div class="p-4 bg-indigo-700 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg">🤖</div>
+          <div>
+            <h3 class="font-display font-extrabold text-sm">Tutor AI Bahasa Sunda</h3>
+            <p class="text-[11px] text-indigo-200">Pendamping belajar interaktif Kelas 3 SD</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeTutorPanel()" class="p-1.5 rounded-lg hover:bg-white/15 text-white text-lg leading-none">✕</button>
+      </div>
+
+      <!-- Context Pill -->
+      <div id="tutor-context-banner" class="px-4 py-2.5 bg-indigo-50 border-b border-indigo-100 text-xs text-indigo-900 flex items-center justify-between">
+        <span>Konteks: <strong id="tutor-q-label">Soal No. 1</strong></span>
+        <span class="text-[11px] text-indigo-600 font-semibold">Otomatis membaca soal</span>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="tutor-messages" class="flex-1 p-4 overflow-y-auto custom-scrollbar space-y-3 bg-slate-50">
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3.5 text-xs text-slate-700 leading-relaxed shadow-xs">
+          Wilujeng sumping! 👋 Abdi <strong>Tutor AI</strong>. Aya nu bade ditaroskeun ngeunaan soal ieu? Pilih tombol patarosan gancang di handap atanapi ketik langsung nya!
+        </div>
+      </div>
+
+      <!-- Quick Prompts + Input -->
+      <div class="p-3.5 bg-white border-t border-slate-200 space-y-2.5">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="sendQuickTutorPrompt('Jelaskan arti kosakata Bahasa Sunda pada soal ini dengan sederhana!')"
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+            📖 Arti kosakata Sundanya
+          </button>
+          <button type="button" onclick="sendQuickTutorPrompt('Kenapa jawaban saya kurang tepat atau belum lengkap?')"
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+            🤔 Kenapa jawaban saya kurang tepat?
+          </button>
+          <button type="button" onclick="sendQuickTutorPrompt('Berikan contoh kalimat Bahasa Sunda lain yang serupa dengan soal ini!')"
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+            ✍️ Beri contoh kalimat lain
+          </button>
+          <button type="button" onclick="sendQuickTutorPrompt('Jelaskan konsep soal ini menggunakan perumpamaan sederhana untuk anak kelas 3 SD!')"
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition">
+            🎈 Perumpamaan sederhana
+          </button>
+        </div>
+
+        <form onsubmit="handleTutorSubmit(event)" class="flex gap-2">
+          <input id="tutor-input" type="text" placeholder="Tulis pertanyaanmu di sini..."
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit" id="tutor-send-btn"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            Kirim
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== API KEY MODAL (VERSI TERBARU) ==================== -->
+  <div id="apikey-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-slate-800 flex items-center gap-2">
+          <span>⚙️</span> Pengaturan Gemini API Key
+        </h3>
+        <button type="button" onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Masukkan <strong>Google Gemini API Key</strong> pribadi Anda untuk mengaktifkan penilaian otomatis soal Esai berbasis AI serta fitur <strong>Tutor AI</strong>. Key dibersihkan otomatis dari spasi tersembunyi dan disimpan hanya di <code>localStorage</code> browser Anda.
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key</label>
+        <input id="apikey-input" type="password" placeholder="AIzaSy..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+
+      <!-- Box Hasil Tes Koneksi API Key -->
+      <div id="apikey-test-result" class="hidden rounded-xl p-3 text-xs leading-relaxed border"></div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
+        <strong>Catatan Mode Tanpa API Key:</strong> Jika API Key belum diisi, soal Esai tetap dapat dinilai menggunakan mode <em>Self-Assessment</em> (checklist konsep kunci & jawaban model). Jika dijalankan di dalam <em>iframe</em> pratinjau yang memblokir jaringan, klik <strong>Unduh index.html</strong> dan buka langsung di browser lokal.
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" id="btn-test-apikey" onclick="testGeminiApiKey()"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5">
+          <span>🔌</span> Tes Koneksi API Key
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">
+            Hapus
+          </button>
+          <button type="button" onclick="closeApiKeyModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">
+            Batal
+          </button>
+          <button type="button" onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+        🔄
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="font-display font-extrabold text-lg text-slate-800">Reset Semua Progres?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Seluruh jawaban, skor, dan riwayat latihan pada <strong>Mode Latihan</strong> maupun <strong>Simulasi Ujian</strong> akan dihapus. Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm">
+          Ya, Reset Progres
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT EXAM CONFIRMATION MODAL ==================== -->
+  <div id="submit-exam-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto">
+        🏁
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="font-display font-extrabold text-lg text-slate-800">Kumpulkan Simulasi Ujian?</h3>
+        <p id="submit-exam-summary-text" class="text-xs text-slate-600 leading-relaxed">
+          Pastikan semua soal telah diisi sebelum mengumpulkan ujian.
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-2">
+        <button type="button" onclick="closeSubmitExamModal()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+          Periksa Lagi
+        </button>
+        <button type="button" onclick="finishExam()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+          Kumpulkan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SILABUS & KISI-KISI MODAL ==================== -->
+  <div id="silabus-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg">Pemetaan Materi & Kisi-Kisi ASAS Ganjil</h3>
+          <p class="text-xs text-emerald-200">Bahasa Sunda Kelas III Semester 1 • Tahun Pelajaran 2026–2027</p>
+        </div>
+        <button type="button" onclick="closeSilabusModal()" class="text-white/80 hover:text-white text-xl">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-4 text-xs sm:text-sm text-slate-700">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <h4 class="font-bold text-amber-900 mb-1">Tema 1: Kawih & Ungkapan Perasaan</h4>
+            <p class="text-xs text-slate-600">Mengidentifikasi perasaan gelisah (<em>hariwang/guligah</em>), jumlah baris (<em>padalisan</em>), tokoh bersenang-senang, arti kalimat kawih, judul lagu, serta makna kata nasihat (<em>piwuruk</em>).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+            <h4 class="font-bold text-sky-900 mb-1">Tema 2: Kecap Pananya & Tata Tulis</h4>
+            <p class="text-xs text-slate-600">Penggunaan kata tanya (<em>saha, iraha, di mana, sabaraha, kunaon</em>), dialog percakapan, serta aturan huruf kapital dan tanda titik (.).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <h4 class="font-bold text-emerald-900 mb-1">Tema 3: Olahraga & Kawih Badminton</h4>
+            <p class="text-xs text-slate-600">Mengenal olahraga badminton, perlengkapan (<em>rakét, kok, nét</em>), bahan baku kok (<em>bulu éntog/soang</em>), serta menyusun lirik acak kawih badminton.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200">
+            <h4 class="font-bold text-purple-900 mb-1">Tema 4: Sinonim, Antonim & Rajékan</h4>
+            <p class="text-xs text-slate-600">Persamaan kata (sinonim), lawan kata (antonim), serta kata ulang utuh (<em>kecap rajékan dwimurni</em> seperti <em>buku-buku, méja-méja</em>).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 sm:col-span-2">
+            <h4 class="font-bold text-rose-900 mb-1">Tema 5: Pikét Kelas & Gotong Royong (Sauyunan)</h4>
+            <p class="text-xs text-slate-600">Kegiatan pikét kelas, peralatan kebersihan kelas (<em>sapu, pamupus, kemocéng, pengki</em>), definisi & kosakata gotong royong (<em>sauyunan / sabilulungan</em>), serta kerja kelompok.</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-100 text-xs text-slate-600">
+          <strong>Distribusi Soal (Total 30 Soal):</strong><br>
+          • <strong>Pilihan Ganda:</strong> No. 1–15 (Kisi-kisi No. 1–15)<br>
+          • <strong>Isian Singkat:</strong> No. 16–25 (Kisi-kisi No. 21–30)<br>
+          • <strong>Uraian / Esai:</strong> No. 26–30 (Kisi-kisi No. 31–35)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STIMULUS DEFINITIONS (TEKS KAWIH, DIALOG, & ILUSTRASI SVG MANDIRI)
+    // =========================================================================
+    const STIMULI = {
+      kawih_bulan_tok: {
+        title: "Téks Kawih Sunda: Bulan Tok & Kaulinan Barudak",
+        badge: "Bacaan Kawih (Pikeun Soal No. 1–5)",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-7 space-y-2">
+              <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 font-display text-slate-800 leading-relaxed text-sm sm:text-base">
+                <p class="font-extrabold text-amber-900 underline decoration-amber-400 mb-2">Bulan Tok</p>
+                <p>1. Bulan tok, bulan tok,</p>
+                <p>2. Aya bulan sagedé batok.</p>
+                <p>3. Barudak ngumpul di buruan,</p>
+                <p>4. Ulin ucing-ucingan bari sukan-sukan.</p>
+                <p>5. Udin mah cicing di téras imah,</p>
+                <p>6. Haténa <strong>hariwang</strong> sieun kapeutingan.</p>
+                <p>7. Ari Siti jeung Lilis mah gumbira pisan,</p>
+                <p>8. Seuri bungah babarengan.</p>
+              </div>
+              <p class="text-[11px] text-slate-500 italic">
+                *Katerangan: <strong>Buruan</strong> = halaman rumah; <strong>Sukan-sukan</strong> = bersenang-senang; <strong>Hariwang</strong> = gelisah/khawatir.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+              <!-- Inline SVG Ilustrasi Anak Bermain di Halaman Malam Bulan Purnama -->
+              <svg viewBox="0 0 260 200" class="w-full max-w-[240px] h-auto rounded-xl border border-slate-200 bg-indigo-950 p-2 shadow-inner" role="img" aria-label="Ilustrasi barudak ulin di buruan handapeun bulan">
+                <rect width="260" height="200" rx="12" fill="#1e1b4b"/>
+                <circle cx="205" cy="42" r="24" fill="#fde047"/>
+                <circle cx="197" cy="37" r="20" fill="#fef08a" opacity="0.6"/>
+                <circle cx="45" cy="30" r="2" fill="#fff"/>
+                <circle cx="95" cy="22" r="2.5" fill="#fde047"/>
+                <circle cx="145" cy="38" r="2" fill="#fff"/>
+                <path d="M0 145 Q130 132 260 145 L260 200 L0 200 Z" fill="#15803d"/>
+                <rect x="14" y="92" width="66" height="54" fill="#fef3c7" rx="3"/>
+                <polygon points="8,94 47,62 86,94" fill="#b45309"/>
+                <rect x="36" y="114" width="18" height="32" fill="#78350f"/>
+                <circle cx="66" cy="122" r="7" fill="#fed7aa"/>
+                <rect x="60" y="129" width="12" height="15" rx="3" fill="#60a5fa"/>
+                <text x="48" y="108" fill="#fde68a" font-size="9" font-weight="bold">Udin</text>
+                <circle cx="145" cy="124" r="8" fill="#fed7aa"/>
+                <path d="M136 133 L154 133 L157 156 L133 156 Z" fill="#f43f5e"/>
+                <line x1="136" y1="136" x2="124" y2="124" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+                <line x1="154" y1="136" x2="166" y2="124" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+                <text x="136" y="111" fill="#fff" font-size="9" font-weight="bold">Siti</text>
+                <circle cx="195" cy="124" r="8" fill="#fed7aa"/>
+                <path d="M186 133 L204 133 L207 156 L183 156 Z" fill="#fbbf24"/>
+                <line x1="186" y1="136" x2="174" y2="124" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+                <line x1="204" y1="136" x2="216" y2="124" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+                <text x="186" y="111" fill="#fff" font-size="9" font-weight="bold">Lilis</text>
+                <text x="130" y="182" fill="#dcfce7" font-size="10" font-weight="bold" text-anchor="middle">Barudak Ulin di Buruan</text>
+              </svg>
+            </div>
+          </div>
+        `
+      },
+
+      kawih_cing_cangkeling: {
+        title: "Téks Kawih Sunda: Trang-Trang Koléntrang & Kaulinan",
+        badge: "Bacaan Kawih Simulasi (Pikeun Soal No. 1–5)",
+        html: `
+          <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 font-display text-slate-800 leading-relaxed text-sm sm:text-base">
+            <p class="font-extrabold text-amber-900 underline decoration-amber-400 mb-2">Hujan Raat di Buruan</p>
+            <p>1. Trang-trang koléntrang,</p>
+            <p>2. Si londok paéh nundutan.</p>
+            <p>3. Hujan geus raat panonpoé moncorong,</p>
+            <p>4. Galih jeung Dadan lumpat ka lapang,</p>
+            <p>5. Duanana <strong>gumbira</strong> maén kaléci babarengan.</p>
+            <p>6. Ari Nani mah <strong>guligah</strong> haténa,</p>
+            <p>7. Sabab buku PR-na tinggaleun di imah nini.</p>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2 italic">
+            *Katerangan: <strong>Raat</strong> = reda; <strong>Panonpoé moncorong</strong> = matahari bersinar terang; <strong>Guligah</strong> = gelisah/tidak tenang.
+          </p>
+        `
+      },
+
+      dialog_sakola: {
+        title: "Téks Paguneman (Percakapan) di Sakola",
+        badge: "Naskah Dialog Lengkap (Pikeun Soal No. 6–7)",
+        html: `
+          <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2 text-sm text-slate-800">
+            <p class="font-bold text-sky-900 mb-1">Ngobrolkeun Pikét Kelas</p>
+            <p><strong class="text-emerald-700">Udin:</strong> "Sampurasun, Siti! Isuk-isuk kénéh geus datang ka sakola?"</p>
+            <p><strong class="text-rose-700">Siti:</strong> "Rampés, Din! Muhun, abdi hoyong sasapu heula di kelas."</p>
+            <p><strong class="text-emerald-700">Udin:</strong> "<strong>Saha</strong> waé anu kabagéan pikét kelas poé Rebo téh?"</p>
+            <p><strong class="text-rose-700">Siti:</strong> "Anu pikét poé Rebo mah abdi, Lilis, Galih, sareng Dadan."</p>
+            <p><strong class="text-indigo-700">Lilis:</strong> "Hayu urang mimitian beberesih sangkan kelas bersih tur nyaman!"</p>
+          </div>
+        `
+      },
+
+      dialog_perpustakaan: {
+        title: "Téks Paguneman di Perpustakaan Sakola",
+        badge: "Naskah Dialog Simulasi (Pikeun Soal No. 6–7)",
+        html: `
+          <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2 text-sm text-slate-800">
+            <p class="font-bold text-sky-900 mb-1">Nginjeum Buku Carita</p>
+            <p><strong class="text-indigo-700">Rina:</strong> "<strong>Iraha</strong> urang badé mulangkeun buku dongéng ka perpustakaan?"</p>
+            <p><strong class="text-emerald-700">Budi:</strong> "Engké waktos istirahat kahiji urang ka perpustakaan sasarengan."</p>
+            <p><strong class="text-indigo-700">Rina:</strong> "Muhun atuh, abdi ogé badé nginjeum buku carita sasatoan."</p>
+            <p><strong class="text-emerald-700">Budi:</strong> "Hayu, ulah hilap nyandak kartu anggotana nya!"</p>
+          </div>
+        `
+      },
+
+      badminton_stimulus: {
+        title: "Olahraga & Kawih Badminton (Karya Mang Koko)",
+        badge: "Ilustrasi & Téks Kawih Badminton",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-6">
+              <!-- Inline SVG Perlengkapan Badminton Berlabel Rapi -->
+              <svg viewBox="0 0 300 185" class="w-full h-auto rounded-xl border border-emerald-200 bg-emerald-50 p-2" role="img" aria-label="Perlengkapan olahraga badminton: rakét, kok bulu entog, jeung nét">
+                <rect width="300" height="185" rx="10" fill="#ecfdf5"/>
+                <g transform="translate(28, 16)">
+                  <ellipse cx="42" cy="48" rx="30" ry="38" fill="none" stroke="#047857" stroke-width="5"/>
+                  <line x1="25" y1="20" x2="25" y2="76" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <line x1="42" y1="12" x2="42" y2="84" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <line x1="59" y1="20" x2="59" y2="76" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <line x1="15" y1="35" x2="69" y2="35" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <line x1="13" y1="48" x2="71" y2="48" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <line x1="15" y1="62" x2="69" y2="62" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <line x1="42" y1="86" x2="42" y2="128" stroke="#334155" stroke-width="4"/>
+                  <rect x="37" y="125" width="10" height="28" rx="3" fill="#f59e0b"/>
+                  <text x="42" y="167" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">1. Rakét</text>
+                </g>
+                <g transform="translate(132, 32)">
+                  <polygon points="22,48 6,12 18,12 26,48" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                  <polygon points="26,48 20,10 32,10 30,48" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                  <polygon points="30,48 34,12 46,12 34,48" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                  <path d="M19 48 L37 48 L35 58 A9 9 0 0 1 21 58 Z" fill="#ef4444"/>
+                  <text x="28" y="88" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">2. Kok</text>
+                  <text x="28" y="101" font-size="9" fill="#475569" text-anchor="middle">(Bulu Éntog)</text>
+                </g>
+                <g transform="translate(198, 38)">
+                  <line x1="8" y1="10" x2="8" y2="105" stroke="#1e293b" stroke-width="4"/>
+                  <line x1="84" y1="10" x2="84" y2="105" stroke="#1e293b" stroke-width="4"/>
+                  <rect x="8" y="16" width="76" height="42" fill="#ffffff" fill-opacity="0.7" stroke="#059669" stroke-width="2"/>
+                  <line x1="8" y1="30" x2="84" y2="30" stroke="#059669" stroke-width="1"/>
+                  <line x1="8" y1="44" x2="84" y2="44" stroke="#059669" stroke-width="1"/>
+                  <line x1="27" y1="16" x2="27" y2="58" stroke="#059669" stroke-width="1"/>
+                  <line x1="46" y1="16" x2="46" y2="58" stroke="#059669" stroke-width="1"/>
+                  <line x1="65" y1="16" x2="65" y2="58" stroke="#059669" stroke-width="1"/>
+                  <text x="46" y="125" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">3. Nét / Jaring</text>
+                </g>
+              </svg>
+            </div>
+            <div class="md:col-span-6 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-slate-800 space-y-1.5 font-display">
+              <p class="font-extrabold text-emerald-900 underline decoration-emerald-400">Kawih "Badminton"</p>
+              <p>Kénca katuhu ngépéskeun rakét,</p>
+              <p>Kok ngapung luhur ngaliwatan nét,</p>
+              <p>Awak sehat késang ngoprot,</p>
+              <p>Olahraga badminton matak séhat kana otot.</p>
+            </div>
+          </div>
+        `
+      },
+
+      gotong_royong_piket: {
+        title: "Kagiatan Pikét Kelas & Gotong Royong",
+        badge: "Ilustrasi Kagiatan di Kelas",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-6">
+              <!-- Inline SVG Siswa Melakukan Piket Kelas -->
+              <svg viewBox="0 0 300 175" class="w-full h-auto rounded-xl border border-amber-200 bg-amber-50 p-2" role="img" aria-label="Barudak keur pikét kelas gotong royong">
+                <rect width="300" height="175" rx="10" fill="#fffbeb"/>
+                <rect x="65" y="14" width="170" height="62" rx="4" fill="#065f46" stroke="#92400e" stroke-width="4"/>
+                <text x="150" y="42" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">PIKÉT KELAS III</text>
+                <text x="150" y="58" fill="#fde68a" font-size="9" text-anchor="middle">Sauyunan Ngajaga Kabersihan</text>
+                <rect x="0" y="135" width="300" height="40" fill="#fde68a"/>
+                <circle cx="95" cy="92" r="9" fill="#fed7aa"/>
+                <rect x="86" y="102" width="18" height="33" rx="4" fill="#ef4444"/>
+                <rect x="104" y="70" width="12" height="7" rx="2" fill="#334155"/>
+                <text x="95" y="152" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">Pamupus</text>
+                <circle cx="170" cy="94" r="9" fill="#fed7aa"/>
+                <rect x="161" y="104" width="18" height="31" rx="4" fill="#2563eb"/>
+                <line x1="182" y1="98" x2="195" y2="132" stroke="#92400e" stroke-width="3"/>
+                <polygon points="189,130 201,130 204,138 186,138" fill="#d97706"/>
+                <text x="180" y="152" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">Sapu Injuk</text>
+                <rect x="236" y="108" width="24" height="27" rx="3" fill="#10b981"/>
+                <text x="248" y="124" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">RUNTAH</text>
+                <text x="248" y="152" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">Tempat Runtah</text>
+              </svg>
+            </div>
+            <div class="md:col-span-6 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-amber-900">Ngariksa Kabersihan Kelas Babarengan</p>
+              <p>Unggal murid kelas 3 boga jadwal <strong>pikét kelas</strong>. Pagawéan anu beurat lamun dipigawé ku cara <strong>gotong royong</strong> (<em>sauyunan / sabilulungan</em>) bakal karasa hampang sarta gancang réngsé.</p>
+              <p>Parabot pikét kelas di antarana: <strong>sapu injuk</strong> (nyapu lantai), <strong>pamupus</strong> (mupus bor/papan tulis), <strong>kemocéng</strong> (ngabersihan kekebul dina méja), jeung <strong>pengki</strong> (wadah runtah).</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 2. BANK SOAL LENGKAP (SET 1: MODE LATIHAN & SET 2: MODE SIMULASI UJIAN)
+    // =========================================================================
+    const QUESTION_BANK = {
+      practice: [
+        {
+          id: "P1", num: 1, kisiNo: "1", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_bulan_tok",
+          question: "Dumasar kana téks kawih <em>\"Bulan Tok\"</em> di luhur, kecap anu nuduhkeun perasaan gelisah atawa teu tenang nyaéta ....",
+          options: ["A. Gumbira", "B. Hariwang", "C. Bungah", "D. Sukan-sukan"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Gumbira' hartina senang atawa bahagia.",
+            "Benar: Dina baris ka-6 disebutkeun 'Haténa hariwang sieun kapeutingan'. Kecap 'hariwang' hartina gelisah/khawatir.",
+            "Salah: 'Bungah' hartina senang haté.",
+            "Salah: 'Sukan-sukan' hartina bersenang-senang bersama."
+          ],
+          indicator: "Murid dapat mengidentifikasi yang termasuk perasaan gelisah di dalam teks lagu.",
+          theory: "Dina Bahasa Sunda, ungkapan rasa gelisah atawa khawatir disebut <strong>hariwang</strong>, <strong>guligah</strong>, atawa <strong>salempang</strong>. Sabalikna, rasa senang disebut <em>bungah</em> atawa <em>gumbira</em>."
+        },
+        {
+          id: "P2", num: 2, kisiNo: "2", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_bulan_tok",
+          question: "Aya sabaraha jumlah baris (<em>padalisan</em>) dina téks kawih <em>\"Bulan Tok\"</em> di luhur?",
+          options: ["A. 6 baris", "B. 7 baris", "C. 8 baris", "D. 10 baris"],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: Jumlah baris dina kawih di luhur leuwih ti 6 baris.",
+            "Salah: Coba itung deui ti baris ka-1 nepi ka baris panungtung.",
+            "Benar: Téks kawih 'Bulan Tok' di luhur diwangun ku 8 baris (padalisan), ti mimiti 'Bulan tok, bulan tok' nepi ka 'Seuri bungah babarengan'.",
+            "Salah: Jumlah barisna henteu nepi ka 10 baris."
+          ],
+          indicator: "Murid dapat menunjukkan jumlah baris pada teks bacaan.",
+          theory: "Dina sastra Sunda, unggal jajaran dina kawih atawa pupuh disebut <strong>padalisan</strong> (baris), sedengkeun kumpulan sababaraha padalisan disebut <em>pada</em> (bait)."
+        },
+        {
+          id: "P3", num: 3, kisiNo: "3", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_bulan_tok",
+          question: "Saha tokoh dina eusi téks kawih di luhur anu keur ulin bari bersenang-senang (<em>gumbira pisan</em>)?",
+          options: ["A. Udin jeung Siti", "B. Siti jeung Lilis", "C. Udin jeung Lilis", "D. Udin nyalira"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Udin mah cicing di téras imah bari haténa hariwang.",
+            "Benar: Dina baris ka-7 disebutkeun 'Ari Siti jeung Lilis mah gumbira pisan, seuri bungah babarengan'.",
+            "Salah: Udin henteu milu bersenang-senang di buruan.",
+            "Salah: Udin cicing di téras lain keur bersenang-senang."
+          ],
+          indicator: "Murid dapat mengidentifikasi tokoh yang sedang bersenang-senang di dalam isi teks lagu.",
+          theory: "Pikeun mikanyaho palaku (tokoh) dina kawih atawa carita, urang kudu maca unggal padalisan kalayan taliti sarta merhatikeun kecap pagawéan atawa sipat nu napel ka éta tokoh."
+        },
+        {
+          id: "P4", num: 4, kisiNo: "4", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_bulan_tok",
+          question: "Naon harti kalimah <em>\"Barudak ngumpul di buruan\"</em> dina Bahasa Indonésia?",
+          options: [
+            "A. Anak-anak tidur di dalam kamar",
+            "B. Anak-anak berkumpul di halaman rumah",
+            "C. Anak-anak belajar di ruang kelas",
+            "D. Anak-anak berlari di jalan raya"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Tidur di dalam kamar' dina Bahasa Sunda nyaéta 'saré di jero kamar'.",
+            "Benar: 'Barudak' hartina anak-anak, 'ngumpul' hartina berkumpul, jeung 'buruan' hartina halaman rumah.",
+            "Salah: 'Ruang kelas' lain harti tina 'buruan'.",
+            "Salah: 'Jalan raya' dina Bahasa Sunda disebut 'jalan gedé'."
+          ],
+          indicator: "Murid dapat menunjukkan arti dari kalimat dalam Bahasa Sunda pada isi teks lagu.",
+          theory: "Kosakata penting: <strong>barudak</strong> = anak-anak; <strong>ngumpul</strong> = berkumpul; <strong>buruan</strong> = halaman rumah (pekarangan depan rumah)."
+        },
+        {
+          id: "P5", num: 5, kisiNo: "5", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_bulan_tok",
+          question: "Judul anu paling merenah (tepat) pikeun eusi téks kawih di luhur nyaéta ....",
+          options: ["A. Bulan Tok", "B. Pikét Kelas", "C. Olahraga Badminton", "D. Indit ka Sakola"],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: Eusi kawih nyaritakeun kaayaan bulan purnama sagedé batok jeung barudak nu ulin di buruan, luyu jeung judul 'Bulan Tok'.",
+            "Salah: Eusi kawih henteu nyaritakeun pikét kelas.",
+            "Salah: Eusi kawih henteu nyaritakeun olahraga badminton.",
+            "Salah: Eusi kawih lumangsung peuting dina caang bulan, lain indit ka sakola."
+          ],
+          indicator: "Murid dapat mengidentifikasi judul yang tepat pada isi teks lagu.",
+          theory: "Judul kawih atawa carita biasana ngagambarkeun téma utama atawa kecap anu mindeng disebut dina awal jeung sapanjang téks lagu."
+        },
+        {
+          id: "P6", num: 6, kisiNo: "6", type: "pg",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: null,
+          question: "Lengkepan kalimah pananya ieu ku kecap pananya anu merenah!<br><em>\"... harga buku tulis anu dibeuli ku Dadan di koperasi sakola?\"</em>",
+          options: ["A. Saha", "B. Di mana", "C. Sabaraha", "D. Iraha"],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: 'Saha' (siapa) dipaké pikeun nanyakeun jalma.",
+            "Salah: 'Di mana' dipaké pikeun nanyakeun tempat.",
+            "Benar: 'Sabaraha' (berapa) dipaké pikeun nanyakeun jumlah, bilangan, atawa harga barang.",
+            "Salah: 'Iraha' (kapan) dipaké pikeun nanyakeun waktu."
+          ],
+          indicator: "Murid dapat mengidentifikasi kalimat pertanyaan dengan melengkapi bagian yang kosong dengan sebuah kata pertanyaan yang tepat.",
+          theory: "Rupa-rupa <strong>kecap pananya</strong>: <em>Saha</em> (jalma), <em>Naon</em> (barang/hal), <em>Iraha</em> (waktu), <em>Di mana</em> (tempat), <em>Kunaon</em> (sabab), jeung <em>Sabaraha</em> (jumlah/harga)."
+        },
+        {
+          id: "P7", num: 7, kisiNo: "7", type: "pg",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: "dialog_sakola",
+          question: "Dina téks paguneman di luhur, kalimah anu kaasup kana <strong>kalimah pananya</strong> nyaéta ....",
+          options: [
+            "A. Rampés, Din! Muhun, abdi hoyong sasapu heula di kelas.",
+            "B. Saha waé anu kabagéan pikét kelas poé Rebo téh?",
+            "C. Anu pikét poé Rebo mah abdi, Lilis, Galih, sareng Dadan.",
+            "D. Hayu urang mimitian beberesih sangkan kelas bersih!"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Éta mangrupa kalimah jawaban/wawales salam.",
+            "Benar: Kalimah 'Saha waé anu kabagéan pikét kelas poé Rebo téh?' ngagunakeun kecap pananya 'Saha' jeung ditungtungan ku tanda tanya (?).",
+            "Salah: Éta mangrupa kalimah wawaran (kalimat berita/jawaban).",
+            "Salah: Éta mangrupa kalimah pangajak (kalimat ajakan) nu ditungtungan tanda panyeluk (!)."
+          ],
+          indicator: "Murid dapat mengidentifikasi teks percakapan dengan unsur kalimat pertanyaan.",
+          theory: "<strong>Kalimah pananya</strong> nyaéta kalimah anu eusina nanyakeun hiji hal ka batur, ngagunakeun kecap pananya, sarta di tungtung kalimahna maké <strong>tanda tanya (?)</strong>."
+        },
+        {
+          id: "P8", num: 8, kisiNo: "8", type: "pg",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: null,
+          question: "Titénan cara nulis kalimah di handap! Penulisan kalimah anu bener dumasar kana éjahan (mimiti ku huruf kapital sarta ditungtungan ku tanda titik) nyaéta ....",
+          options: [
+            "A. siti keur maca buku di perpustakaan.",
+            "B. Siti keur maca buku di perpustakaan?",
+            "C. Siti keur maca buku di perpustakaan.",
+            "D. siti keur maca buku di perpustakaan"
+          ],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: Awal kalimah 'siti' maké huruf leutik, sakuduna huruf kapital 'Siti'.",
+            "Salah: Ieu kalimah wawaran (berita), jadi lain maké tanda tanya (?).",
+            "Benar: Dimimitian ku huruf kapital dina kecap 'Siti' sarta ditungtungan ku tanda titik (.).",
+            "Salah: Teu maké huruf kapital di awal jeung euweuh tanda titik di tungtung."
+          ],
+          indicator: "Murid dapat mengidentifikasi kalimat dengan berawalan huruf kapital dan diakhiri dengan tanda titik.",
+          theory: "Aturan nulis <strong>kalimah wawaran</strong> (kalimat berita): (1) Awal kalimah jeung ngaran jalma kudu maké <strong>huruf kapital</strong> (huruf gedé), (2) Tungtung kalimah ditandaan ku <strong>tanda titik (.)</strong>."
+        },
+        {
+          id: "P9", num: 9, kisiNo: "9", type: "pg",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Kagiatan olahraga anu ngagunakeun rakét jeung kok pikeun nepak kok ngaliwatan nét disebut ....",
+          options: ["A. Maén bal (sepak bola)", "B. Badminton (bulu tangkis)", "C. Ngojay (renang)", "D. Lumpat (lari)"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Maén bal ngagunakeun bal gedé nu ditajong ku suku.",
+            "Benar: Badminton atawa bulu tangkis nyaéta olahraga nu maké rakét, kok, jeung nét.",
+            "Salah: Ngojay dilakukeun di kolam renang tanpa rakét.",
+            "Salah: Lumpat nyaéta olahraga atletik tanpa rakét jeung kok."
+          ],
+          indicator: "Murid dapat menunjukkan nama kegiatan olahraga.",
+          theory: "<strong>Badminton</strong> (bulu tangkis) mangrupa salah sahiji olahraga anu populer di Indonésia, dimaénkeun ku dua urang (tunggal) atawa opat urang (ganda) ngagunakeun rakét jeung kok."
+        },
+        {
+          id: "P10", num: 10, kisiNo: "10", type: "pg",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Parabot (peralatan) utama anu dicekel ku leungeun pikeun nepak kok dina olahraga badminton nyaéta ....",
+          options: ["A. Rakét", "B. Gawang", "C. Ring baskét", "D. Bal voli"],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: Rakét nyaéta alat anu dicekel ku leungeun pamaén badminton pikeun nepak kok.",
+            "Salah: Gawang nyaéta pakakas dina maén bal atawa futsal.",
+            "Salah: Ring baskét dipaké dina olahraga bola baskét.",
+            "Salah: Bal voli dipaké dina olahraga bola voli."
+          ],
+          indicator: "Murid dapat menunjukkan nama peralatan untuk olahraga badminton.",
+          theory: "Peralatan olahraga badminton ngawengku: <strong>rakét</strong> (alat pemukul), <strong>kok / shuttlecock</strong> (bola bulu), <strong>nét</strong> (jaring pembatas tengah lapangan), sarta sapatu olahraga."
+        },
+        {
+          id: "P11", num: 11, kisiNo: "11", type: "pg",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Bahan baku utama pikeun nyieun bagian jangjang/bulu dina <strong>kok</strong> badminton nyaéta tina ....",
+          options: [
+            "A. Bulu hayam jago",
+            "B. Bulu éntog atawa soang (angsa)",
+            "C. Daun kalapa garing",
+            "D. Kertas karton kandel"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Bulu hayam kurang kuat jeung gampang potong lamun ditepak ku rakét.",
+            "Benar: Kok badminton anu alus dijieun tina 16 lambar bulu éntog atawa bulu soang (angsa) anu ditancebkeun kana gabus.",
+            "Salah: Daun kalapa lain bahan baku kok badminton.",
+            "Salah: Kertas karton bakal gampang ruksak lamun katepak rakét."
+          ],
+          indicator: "Murid dapat menunjukkan bahan baku pembuatan kok pada olahraga badminton.",
+          theory: "<strong>Kok (shuttlecock)</strong> dijieun tina <strong>bulu éntog</strong> atawa <strong>bulu soang (angsa)</strong> sabab buluna kuat, hampang, sarta stabil nalika ngapung di udara."
+        },
+        {
+          id: "P12", num: 12, kisiNo: "12", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Galih mah budak anu <strong>getol</strong> diajar di sakola.\"</em><br>Sinonim (sasaruaan kecap) tina kecap <strong>getol</strong> nyaéta ....",
+          options: ["A. Kedul", "B. Rajin", "C. Bodo", "D. Pelit"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Kedul' téh antonim (lawan kata) tina getol, hartina malas.",
+            "Benar: Kecap 'getol' miboga sasaruaan harti (sinonim) jeung kecap 'rajin'.",
+            "Salah: 'Bodo' hartina kurang pinter, lain sinonim getol.",
+            "Salah: 'Pelit' (koret) teu aya patalina jeung kecap getol."
+          ],
+          indicator: "Murid dapat mengidentifikasi sinonim atau persamaan kata dalam kalimat.",
+          theory: "<strong>Sinonim (sasaruaan kecap)</strong> nyaéta dua kecap anu béda tulisanana tapi hartina sarua atawa mirip. Conto: <em>getol = rajin</em>, <em>bungah = gumbira</em>, <em>alus = saé</em>."
+        },
+        {
+          id: "P13", num: 13, kisiNo: "13", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Jarak ti imah Udin ka sakola téh kacida <strong>jauhna</strong>.\"</em><br>Antonim (lalawanan kecap) tina kecap <strong>jauh</strong> nyaéta ....",
+          options: ["A. Luhur", "B. Deukeut", "C. Panjang", "D. Lega"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Luhur' (tinggi) lawan kecapna nyaéta 'handap' (rendah).",
+            "Benar: Lawan kecap (antonim) tina 'jauh' nyaéta 'deukeut' (dekat).",
+            "Salah: 'Panjang' lawan kecapna nyaéta 'pondok' (pendek).",
+            "Salah: 'Lega' (luas) lawan kecapna nyaéta 'heureut' (sempit)."
+          ],
+          indicator: "Murid dapat mengidentifikasi antonim atau lawan kata dalam kalimat.",
+          theory: "<strong>Antonim (lalawanan kecap)</strong> nyaéta kecap-kecap anu hartina sabalikna (berlawanan). Conto: <em>jauh >< deukeut</em>, <em>alus >< goréng</em>, <em>luhur >< handap</em>."
+        },
+        {
+          id: "P14", num: 14, kisiNo: "14", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "Di handap ieu anu kaasup kana conto <strong>kecap rajékan dwimurni</strong> (kata ulang utuh) anu bener nyaéta ....",
+          options: ["A. Buku-buku", "B. Bulak-balik", "C. Tatangga", "D. Pupuhu"],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: 'Buku-buku' mangrupa kecap asal 'buku' anu dirajék (diulang) sagemblengna tanpa ngarobah sora vokalna (dwimurni).",
+            "Salah: 'Bulak-balik' robah sora vokalna (a-i), disebut dwiréka.",
+            "Salah: 'Tatangga' ngan diulang engang mimitina wungkul, disebut dwipurwa.",
+            "Salah: 'Pupuhu' kaasup kecap rajékan dwipurwa."
+          ],
+          indicator: "Murid dapat menunjukkan kata ulang yang tepat pada kata rajekan dwimurni.",
+          theory: "<strong>Kecap rajékan dwimurni</strong> nyaéta kecap anu diulang sagemblengna (utuh) tanpa ngarobah sora vokalna. Contona: <em>buku-buku, imah-imah, kuda-kuda, mobil-mobil</em>."
+        },
+        {
+          id: "P15", num: 15, kisiNo: "15", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "Kalimah di handap ieu anu ngandung unsur <strong>kecap rajékan dwimurni</strong> nyaéta ....",
+          options: [
+            "A. Ibu nuju masak sayur asem di dapur.",
+            "B. Barudak keur ngarapihkeun <strong>méja-méja</strong> di ruang kelas.",
+            "C. Bapa angkat ka kantor tabuh tujuh énjing.",
+            "D. Ucing keur saré tibra dina korsi."
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Dina kalimah A teu aya kecap ulang.",
+            "Benar: Kecap 'méja-méja' mangrupa kecap rajékan dwimurni tina kecap asal 'méja' anu nuduhkeun loba méja.",
+            "Salah: Dina kalimah C teu aya kecap rajékan dwimurni.",
+            "Salah: Dina kalimah D teu aya kecap rajékan dwimurni."
+          ],
+          indicator: "Murid dapat mengidentifikasi kalimat yang memiliki unsur kata ulang di dalam rajekan dwimurni.",
+          theory: "Dina kalimah, kecap rajékan dwimurni mindeng dipaké pikeun nuduhkeun jumlah anu loba (jamak), saperti <em>méja-méja</em> (banyak meja) atawa <em>korsi-korsi</em> (banyak kursi)."
+        },
+
+        // --- ISIAN SINGKAT (NO. 16 - 25 / KISI NO. 21 - 30) ---
+        {
+          id: "P16", num: 16, kisiNo: "21", type: "isian",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: null,
+          question: "Titénan kalimah piwuruk (nasihat) ieu:<br><em>\"Urang kudu <strong>nyaah</strong> ka sasama mahluk ciptaan Gusti Alloh.\"</em><br>Harti kecap <strong>nyaah</strong> dina Bahasa Indonésia nyaéta ....",
+          acceptedAnswers: ["sayang", "kasih sayang", "cinta", "menyayangi"],
+          modelAnswer: "Sayang (atau kasih sayang)",
+          indicator: "Murid dapat mengidentifikasi harti kecap/arti kata pada sebuah kalimat yang mengandung makna sebuah nasihat.",
+          theory: "Kecap <strong>nyaah</strong> dina Bahasa Sunda hartina <strong>sayang</strong> atawa <strong>kasih sayang</strong>. Ieu kecap mindeng dipaké dina kalimah piwuruk (nasihat) sangkan urang silih pikanyaah."
+        },
+        {
+          id: "P17", num: 17, kisiNo: "22", type: "isian",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: null,
+          question: "Baca kalimah ieu: <em>\"<strong>Di mana</strong> bumi anjeun téh, Galih?\"</em><br>Kecap pananya dina éta kalimah gunana pikeun nanyakeun ....",
+          acceptedAnswers: ["tempat", "alamat", "lokasi", "tempat tinggal"],
+          modelAnswer: "Tempat (atau tempat tinggal / alamat)",
+          indicator: "Murid dapat menjelaskan kata tanya yang terdapat dalam teks kalimat.",
+          theory: "Kecap pananya <strong>di mana</strong>, <strong>ka mana</strong>, jeung <strong>ti mana</strong> digunakeun pikeun nanyakeun <strong>tempat</strong> atawa lokasi."
+        },
+        {
+          id: "P18", num: 18, kisiNo: "23", type: "isian",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Jaring anu dipasang di tengah lapangan badminton pikeun ngawatesan dua pamaén disebut ....",
+          acceptedAnswers: ["net", "nét", "jaring", "jaring net"],
+          modelAnswer: "Nét (atau jaring)",
+          indicator: "Murid dapat menjelaskan nama peralatan untuk olahraga badminton.",
+          theory: "Dina lapangan badminton, <strong>nét</strong> (jaring) dipasang melintang di tengah lapangan minangka wates luhur anu kudu diliwatan ku kok."
+        },
+        {
+          id: "P19", num: 19, kisiNo: "24", type: "isian",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: "gotong_royong_piket",
+          question: "Kagiatan ngabersihan ruang kelas babarengan ku murid-murid dumasar kana jadwal unggal poé disebut ....",
+          acceptedAnswers: ["piket", "pikét", "piket kelas", "pikét kelas"],
+          modelAnswer: "Pikét kelas",
+          indicator: "Murid dapat menjelaskan nama kegiatan yang dilakukan di kelas.",
+          theory: "<strong>Pikét kelas</strong> nyaéta kagiatan rutin murid-murid pikeun ngajaga kabersihan jeung karapihan ruang kelas sacara bagilir unggal poé."
+        },
+        {
+          id: "P20", num: 20, kisiNo: "25", type: "isian",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Migawé hiji pagawéan sacara babarengan sangkan pagawéan jadi hampang tur gancang réngsé disebut ....",
+          acceptedAnswers: ["gotong royong", "sauyunan", "sabilulungan", "kerja bakti", "gawe babarengan"],
+          modelAnswer: "Gotong royong (dina Bahasa Sunda disebut ogé sauyunan / sabilulungan)",
+          indicator: "Murid dapat mengidentifikasi definisi dari bergotong royong.",
+          theory: "<strong>Gotong royong</strong> (dina budaya Sunda disebut <em>sabilulungan</em> atawa <em>sauyunan</em>) nyaéta gawé babarengan kalayan ihlas sangkan pagawéan beurat karasa hampang."
+        },
+        {
+          id: "P21", num: 21, kisiNo: "26", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "Lengkepan kalimah ieu ku kecap rajékan dwimurni tina kecap <strong>buku</strong>!<br><em>\"Lilis keur nyusun ... di jero lomari perpustakaan.\"</em>",
+          acceptedAnswers: ["buku-buku", "buku buku"],
+          modelAnswer: "buku-buku",
+          indicator: "Murid dapat mengidentifikasi kecap rajekan dwimurni dengan melengkapi kalimat yang kosong.",
+          theory: "Kecap asal <strong>buku</strong> lamun dirobah jadi kecap rajékan dwimurni ditulis make tanda hubung (-) jadi <strong>buku-buku</strong>."
+        },
+        {
+          id: "P22", num: 22, kisiNo: "27", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Tulisan Siti mah <strong>alus</strong> pisan, ari tulisan adi mah masih ....\"</em><br>Antonim (lawan kata) tina kecap <strong>alus</strong> nyaéta ....",
+          acceptedAnswers: ["goreng", "goréng", "jelek", "butut"],
+          modelAnswer: "Goréng (atau butut)",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Dina Bahasa Sunda, antonim (lalawanan kecap) tina <strong>alus</strong> (bagus) nyaéta <strong>goréng</strong> (jelek/buruk)."
+        },
+        {
+          id: "P23", num: 23, kisiNo: "28", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Manuk téh hiber <strong>luhur</strong> pisan ka langit, tuluy turun ka ....\"</em><br>Antonim (lawan kata) tina kecap <strong>luhur</strong> nyaéta ....",
+          acceptedAnswers: ["handap", "bawah"],
+          modelAnswer: "Handap",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Kecap <strong>luhur</strong> (atas/tinggi) miboga antonim nyaéta <strong>handap</strong> (bawah/rendah)."
+        },
+        {
+          id: "P24", num: 24, kisiNo: "29", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Udin mah budak <strong>getol</strong>, ari Si Kabayan mah sok disebut budak ....\"</em><br>Antonim (lawan kata) tina kecap <strong>getol</strong> nyaéta ....",
+          acceptedAnswers: ["kedul", "males", "malas"],
+          modelAnswer: "Kedul",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Antonim tina kecap <strong>getol</strong> (rajin) dina Bahasa Sunda nyaéta <strong>kedul</strong> (malas)."
+        },
+        {
+          id: "P25", num: 25, kisiNo: "30", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Cai di gunung mah karasa <strong>tiis</strong>, ari cai anu kakara digodog mah karasa ....\"</em><br>Antonim (lawan kata) tina kecap <strong>tiis</strong> nyaéta ....",
+          acceptedAnswers: ["panas", "haneut"],
+          modelAnswer: "Panas",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Kecap <strong>tiis</strong> (dingin) miboga antonim nyaéta <strong>panas</strong>."
+        },
+
+        // --- ESAI / URAIAN (NO. 26 - 30 / KISI NO. 31 - 35) ---
+        {
+          id: "P26", num: 26, kisiNo: "31", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Dina budaya Sunda aya istilah <strong>sauyunan</strong> atawa <strong>sabilulungan</strong> anu mangrupa unsur tina gotong royong. Jelaskeun naon harti kecap <em>sauyunan / sabilulungan</em> téh!",
+          modelAnswer: "Sauyunan atawa sabilulungan hartina rukun, akur, sarta gawé babarengan (gotong royong / silih tulungan) pikeun ngahontal tujuan babarengan sangkan pagawéan hampang.",
+          keyConcepts: [
+            "Menjelaskan makna rukun / akur / kompak bersama-sama",
+            "Menjelaskan makna bekerja sama / saling membantu (gotong royong / silih tulungan)",
+            "Menyebutkan tujuan agar pekerjaan terasa ringan atau cepat selesai"
+          ],
+          indicator: "Murid dapat mengidentifikasi harti kecap/arti kata yang terkandung dalam unsur gotong royong.",
+          theory: "<strong>Sauyunan</strong> jeung <strong>sabilulungan</strong> mangrupa ajén-inajén (nilai luhur) masarakat Sunda anu ngandung harti rukun, sapamadegan, sarta silih tulungan dina kahadéan."
+        },
+        {
+          id: "P27", num: 27, kisiNo: "32", type: "esai",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Susun kecap acak di handap ieu jadi jajaran lirik kawih badminton anu bener, tuluy jelaskeun naon eusina!<br>Kecap acak: <strong>rakét – ngépéskeun – katuhu – kénca</strong>",
+          modelAnswer: "Susunan lirik anu bener: 'Kénca katuhu ngépéskeun rakét'. Eusina nyaritakeun pamaén badminton anu gerak lincah ka kénca jeung ka katuhu bari ngayunkeun (ngépéskeun) rakét pikeun nepak kok.",
+          keyConcepts: [
+            "Menyusun kata acak menjadi kalimat yang tepat: 'Kénca katuhu ngépéskeun rakét'",
+            "Menjelaskan isi lirik tentang gerakan mengayunkan raket ke kiri dan ke kanan saat bermain badminton"
+          ],
+          indicator: "Murid dapat menjelaskan isi lirik pada kawih badminton di dalam bentuk penyusunan kata acak.",
+          theory: "Dina kawih <em>Badminton</em>, lirik <strong>\"Kénca katuhu ngépéskeun rakét\"</strong> ngagambarkeun kalincahan pamaén bulu tangkis nalika ngagerakkeun rakét ka kénca (kiri) jeung ka katuhu (kanan)."
+        },
+        {
+          id: "P28", num: 28, kisiNo: "33", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: "gotong_royong_piket",
+          question: "Sebutkeun minimal 3 peralatan anu digunakeun pikeun <strong>pikét kelas</strong> sarta jelaskeun gunana!",
+          modelAnswer: "1. Sapu injuk: gunana pikeun nyapu lantai kelas sangkan bersih tina kekebul jeung runtah. 2. Pamupus (penghapus papan tulis): gunana pikeun mupus tulisan dina papan tulis. 3. Kemocéng: gunana pikeun ngabersihan kekebul dina méja jeung korsi. (Bisa ogé pengki jeung tempat runtah).",
+          keyConcepts: [
+            "Menyebutkan minimal 3 peralatan piket kelas (sapu, pamupus, kemocéng, pengki, atau tempat runtah)",
+            "Menjelaskan fungsi/kegunaan dari peralatan piket kelas yang disebutkan"
+          ],
+          indicator: "Murid dapat menjelaskan peralatan yang digunakan untuk piket kelas.",
+          theory: "Peralatan pikét kelas di antarana: <strong>sapu injuk</strong> (nyapu lantai), <strong>pamupus</strong> (mupus papan tulis), <strong>kemocéng</strong> (mupus kekebul dina méja/kaca), jeung <strong>pengki</strong> (ngawadahan runtah)."
+        },
+        {
+          id: "P29", num: 29, kisiNo: "34", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Sebutkeun 3 conto tugas atawa pagawéan di sakola jeung di lingkungan imah anu bisa diréngsékeun ku cara <strong>gotong royong</strong>!",
+          modelAnswer: "1. Ngabersihan ruang kelas jeung buruan sakola (pikét kelas / kerja bakti). 2. Meresihan solokan (selokan) atawa jalan di lembur. 3. Ngarapihkeun buku-buku di perpustakaan sakola babarengan.",
+          keyConcepts: [
+            "Menyebutkan contoh tugas gotong royong di sekolah (misalnya piket kelas atau membersihkan halaman sekolah)",
+            "Menyebutkan contoh tugas gotong royong di lingkungan rumah/masyarakat (misalnya kerja bakti membersihkan selokan/jalan)",
+            "Menyebutkan minimal 3 contoh tugas yang relevan"
+          ],
+          indicator: "Murid dapat mengidentifikasi tugas yang diselesaikan secara bergotong royong.",
+          theory: "Tugas anu bisa dipigawé sacara <strong>gotong royong</strong> nyaéta pagawéan pikeun kapentingan umum, saperti beberesih kelas, meresihan buruan sakola, kerja bakti di lembur, jeung ngabantu tatangga."
+        },
+        {
+          id: "P30", num: 30, kisiNo: "35", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Sebutkeun 3 conto kagiatan di sakola anu biasa dilakukeun sacara <strong>berkelompok</strong> (babarengan jeung babaturan)!",
+          modelAnswer: "1. Diskusi kelompok ngerjakeun tugas ti ibu/bapa guru. 2. Pikét ngabersihan ruang kelas babarengan. 3. Latihan kawih atawa olahraga (maén bal/badminton ganda) dina pangajaran PJOK/SBdP.",
+          keyConcepts: [
+            "Menjelaskan kegiatan belajar berkelompok (diskusi kelompok mengerjakan tugas)",
+            "Menjelaskan kegiatan kebersihan/olahraga/seni berkelompok di sekolah",
+            "Menyebutkan minimal 3 contoh kegiatan kelompok yang logis untuk siswa kelas 3 SD"
+          ],
+          indicator: "Murid dapat mengidentifikasi kegiatan yang dilakukan secara berkelompok.",
+          theory: "Kagiatan berkelompok di sakola (saperti <strong>diskusi kelompok</strong>, <strong>pikét kelas</strong>, jeung <strong>kaulinan/olahraga tim</strong>) ngalatih murid sangkan bisa gawé bareng jeung ngahargaan pamadegan babaturan."
+        }
+      ],
+
+      // =========================================================================
+      // SET 2: MODE SIMULASI UJIAN (30 SOAL VARIASI BARU, KISI-KISI SAMA PERSIS)
+      // =========================================================================
+      exam: [
+        {
+          id: "E1", num: 1, kisiNo: "1", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_cing_cangkeling",
+          question: "Dina téks kawih <em>\"Hujan Raat di Buruan\"</em> di luhur, kecap anu nuduhkeun perasaan gelisah nyaéta ....",
+          options: ["A. Moncorong", "B. Gumbira", "C. Guligah", "D. Raat"],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: 'Moncorong' hartina bersinar terang (panonpoé).",
+            "Salah: 'Gumbira' hartina gembira/senang.",
+            "Benar: Dina baris ka-6 disebutkeun 'Ari Nani mah guligah haténa'. Kecap 'guligah' hartina gelisah.",
+            "Salah: 'Raat' hartina hujan sudah reda."
+          ],
+          indicator: "Murid dapat mengidentifikasi yang termasuk perasaan gelisah di dalam teks lagu.",
+          theory: "Kecap <strong>guligah</strong> miboga harti anu sarua jeung <em>hariwang</em>, nyaéta rasa gelisah atawa teu tenang dina haté."
+        },
+        {
+          id: "E2", num: 2, kisiNo: "2", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_cing_cangkeling",
+          question: "Sabaraha jumlah baris (<em>padalisan</em>) anu aya dina téks kawih <em>\"Hujan Raat di Buruan\"</em>?",
+          options: ["A. 5 baris", "B. 6 baris", "C. 7 baris", "D. 9 baris"],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: Jumlahna leuwih ti 5 baris.",
+            "Salah: Jumlahna leuwih ti 6 baris.",
+            "Benar: Téks kawih di luhur diwangun ku 7 baris (padalisan).",
+            "Salah: Jumlah barisna henteu nepi ka 9 baris."
+          ],
+          indicator: "Murid dapat menunjukkan jumlah baris pada teks bacaan.",
+          theory: "Unggal jajaran dina téks kawih disebut <strong>padalisan</strong> (baris)."
+        },
+        {
+          id: "E3", num: 3, kisiNo: "3", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_cing_cangkeling",
+          question: "Saha tokoh dina téks kawih di luhur anu lumpat ka lapang bari <strong>gumbira</strong> maén kaléci?",
+          options: ["A. Galih jeung Nani", "B. Dadan jeung Nani", "C. Galih jeung Dadan", "D. Si Londok"],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: Nani mah guligah haténa sabab buku PR-na tinggaleun.",
+            "Salah: Nani teu milu maén kaléci di lapang.",
+            "Benar: Dina baris ka-4 jeung ka-5 disebutkeun 'Galih jeung Dadan lumpat ka lapang, duanana gumbira maén kaléci babarengan'.",
+            "Salah: Si londok mah nundutan."
+          ],
+          indicator: "Murid dapat mengidentifikasi tokoh yang sedang bersenang-senang di dalam isi teks lagu.",
+          theory: "Palaku anu gumbira dina kawih nyaéta tokoh anu ngalakukeun kagiatan bari haténa bungah (Galih jeung Dadan)."
+        },
+        {
+          id: "E4", num: 4, kisiNo: "4", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_cing_cangkeling",
+          question: "Naon harti kalimah <em>\"Hujan geus raat panonpoé moncorong\"</em> dina Bahasa Indonésia?",
+          options: [
+            "A. Hujan turun lebat angin bertiup kencang",
+            "B. Hujan sudah reda matahari bersinar terang",
+            "C. Bulan purnama bersinar di malam hari",
+            "D. Awan mendung menutupi langit sore"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Raat' hartina reda, lain turun lebat.",
+            "Benar: 'Hujan geus raat' = hujan sudah reda, 'panonpoé moncorong' = matahari bersinar terang.",
+            "Salah: 'Panonpoé' hartina matahari, lain bulan.",
+            "Salah: Teu luyu jeung harti kecap 'moncorong' (bersinar terang)."
+          ],
+          indicator: "Murid dapat menunjukkan arti dari kalimat dalam Bahasa Sunda pada isi teks lagu.",
+          theory: "Kosakata alam dina Bahasa Sunda: <strong>raat</strong> = reda (hujan), <strong>panonpoé</strong> = matahari, <strong>moncorong</strong> = bersinar terang."
+        },
+        {
+          id: "E5", num: 5, kisiNo: "5", type: "pg",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: "kawih_cing_cangkeling",
+          question: "Judul anu luyu (tepat) pikeun eusi téks kawih di luhur nyaéta ....",
+          options: [
+            "A. Hujan Raat di Buruan",
+            "B. Kerja Bakti di Lembur",
+            "C. Kaulinan Ucing Sumput",
+            "D. Indit ka Pasar"
+          ],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: Eusi lagu nyaritakeun suasana sanggeus hujan raat jeung barudak ulin di buruan/lapang.",
+            "Salah: Teu nyaritakeun kerja bakti.",
+            "Salah: Barudak dina kawih maén kaléci, lain ucing sumput.",
+            "Salah: Teu nyaritakeun indit ka pasar."
+          ],
+          indicator: "Murid dapat mengidentifikasi judul yang tepat pada isi teks lagu.",
+          theory: "Judul lagu kudu ngawakilan sakabéh eusi carita dina padalisan kawih."
+        },
+        {
+          id: "E6", num: 6, kisiNo: "6", type: "pg",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: null,
+          question: "Lengkepan kalimah pananya ieu!<br><em>\"... sababna Dadan teu asup sakola poé ieu?\"</em>",
+          options: ["A. Saha", "B. Sabaraha", "C. Kunaon", "D. Di mana"],
+          correctIndex: 2,
+          optionExplanations: [
+            "Salah: 'Saha' nanyakeun jalma.",
+            "Salah: 'Sabaraha' nanyakeun jumlah.",
+            "Benar: 'Kunaon' (mengapa/kenapa) dipaké pikeun nanyakeun sabab atawa alesan.",
+            "Salah: 'Di mana' nanyakeun tempat."
+          ],
+          indicator: "Murid dapat mengidentifikasi kalimat pertanyaan dengan melengkapi bagian yang kosong dengan sebuah kata pertanyaan yang tepat.",
+          theory: "Kecap pananya <strong>kunaon</strong> (atawa <em>naon sababna</em>) digunakeun pikeun nanyakeun alesan atawa sabab hiji kajadian."
+        },
+        {
+          id: "E7", num: 7, kisiNo: "7", type: "pg",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: "dialog_perpustakaan",
+          question: "Dina téks paguneman di perpustakaan di luhur, kalimah anu ngandung unsur <strong>kalimah pananya</strong> nyaéta ....",
+          options: [
+            "A. Engké waktos istirahat kahiji urang ka perpustakaan sasarengan.",
+            "B. Iraha urang badé mulangkeun buku dongéng ka perpustakaan?",
+            "C. Muhun atuh, abdi ogé badé nginjeum buku carita sasatoan.",
+            "D. Hayu, ulah hilap nyandak kartu anggotana nya!"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Ieu mangrupa kalimah jawaban.",
+            "Benar: Ngagunakeun kecap pananya 'Iraha' jeung tanda tanya (?) di tungtungna.",
+            "Salah: Ieu mangrupa kalimah wawaran (pernyataan).",
+            "Salah: Ieu mangrupa kalimah pangajak."
+          ],
+          indicator: "Murid dapat mengidentifikasi teks percakapan dengan unsur kalimat pertanyaan.",
+          theory: "Kalimah pananya dina paguneman ditandaan ku kecap pananya (saperti <em>iraha</em>) sarta tanda baca tanya (<strong>?</strong>)."
+        },
+        {
+          id: "E8", num: 8, kisiNo: "8", type: "pg",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: null,
+          question: "Pilih kalimah anu tata tulisana bener (mimiti ku huruf kapital sarta ditungtungan ku tanda titik)!",
+          options: [
+            "A. budi keur nginjeum buku di perpustakaan.",
+            "B. Budi keur nginjeum buku di perpustakaan.",
+            "C. Budi keur nginjeum buku di perpustakaan!",
+            "D. budi keur nginjeum buku di Perpustakaan"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Kecap 'budi' di awal kalimah kudu huruf kapital.",
+            "Benar: Huruf 'B' dina 'Budi' maké kapital jeung tungtungna maké tanda titik (.).",
+            "Salah: Tanda panyeluk (!) lain pikeun kalimah berita biasa.",
+            "Salah: Teu maké huruf kapital di awal jeung euweuh tanda titik."
+          ],
+          indicator: "Murid dapat mengidentifikasi kalimat dengan berawalan huruf kapital dan diakhiri dengan tanda titik.",
+          theory: "Kalimah wawaran (berita) dimimitian ku <strong>huruf kapital</strong> jeung dipungkas ku <strong>tanda titik (.)</strong>."
+        },
+        {
+          id: "E9", num: 9, kisiNo: "9", type: "pg",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Olahraga anu dimaénkeun ku dua urang atawa opat urang dina lapangan anu dibagi dua ku nét sarta maké kok disebut ....",
+          options: ["A. Badminton", "B. Tenis méja", "C. Bola baskét", "D. Pencak silat"],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: Badminton maké rakét, kok, jeung nét di tengah lapangan.",
+            "Salah: Tenis méja maké bét jeung bal pingpong dina luhur méja.",
+            "Salah: Bola baskét maké bal gedé nu diasupkeun kana ring.",
+            "Salah: Pencak silat nyaéta olahraga béla diri."
+          ],
+          indicator: "Murid dapat menunjukkan nama kegiatan olahraga.",
+          theory: "Badminton (bulu tangkis) bisa dimaénkeun sacara <em>tunggal</em> (1 lawan 1) atawa <em>ganda</em> (2 lawan 2)."
+        },
+        {
+          id: "E10", num: 10, kisiNo: "10", type: "pg",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Bola hampang anu maké bulu sarta ditepak ku rakét dina olahraga badminton disebut ....",
+          options: ["A. Bal kasti", "B. Kok (shuttlecock)", "C. Bal bekel", "D. Kaléci"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Bal kasti dijieun tina karét/kulit.",
+            "Benar: Kok (shuttlecock) nyaéta bola bulu dina olahraga badminton.",
+            "Salah: Bal bekel dipaké dina kaulinan bekel.",
+            "Salah: Kaléci nyaéta kelereng."
+          ],
+          indicator: "Murid dapat menunjukkan nama peralatan untuk olahraga badminton.",
+          theory: "Dina olahraga badminton, bola anu ditepak maké rakét disebut <strong>kok</strong> atawa <em>shuttlecock</em>."
+        },
+        {
+          id: "E11", num: 11, kisiNo: "11", type: "pg",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Kok dina olahraga badminton dijieun tina bulu sasatoan (unggas), nyaéta ....",
+          options: [
+            "A. Bulu manuk piit",
+            "B. Bulu éntog atawa soang",
+            "C. Bulu domba",
+            "D. Bulu ucing"
+          ],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: Bulu manuk piit leutik teuing.",
+            "Benar: Bulu éntog atawa soang (angsa) kuat jeung kaku pikeun nyieun kok.",
+            "Salah: Bulu domba dipaké nyieun benang wol.",
+            "Salah: Bulu ucing teu bisa dipaké nyieun kok."
+          ],
+          indicator: "Murid dapat menunjukkan bahan baku pembuatan kok pada olahraga badminton.",
+          theory: "Bahan baku utama kok badminton nyaéta <strong>bulu éntog</strong> atawa <strong>bulu soang</strong> anu dipasangan gabus di bagian handapna."
+        },
+        {
+          id: "E12", num: 12, kisiNo: "12", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Pemandangan di gunung téh kacida <strong>éndahna</strong>.\"</em><br>Sinonim (sasaruaan kecap) tina kecap <strong>éndah</strong> nyaéta ....",
+          options: ["A. Goréng", "B. Alus / saé", "C. Poék", "D. Kotor"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Goréng' téh antonim tina alus/éndah.",
+            "Benar: 'Éndah' miboga sasaruaan harti (sinonim) jeung 'alus' atawa 'saé' (indah/bagus).",
+            "Salah: 'Poék' hartina gelap.",
+            "Salah: 'Kotor' lawan kecapna bersih."
+          ],
+          indicator: "Murid dapat mengidentifikasi sinonim atau persamaan kata dalam kalimat.",
+          theory: "Sinonim tina kecap <strong>éndah</strong> nyaéta <strong>alus</strong>, <strong>saé</strong>, atawa <strong>asri</strong>."
+        },
+        {
+          id: "E13", num: 13, kisiNo: "13", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Ruang kelas 3 ayeuna mah <strong>bersih</strong> sanggeus dipikétan.\"</em><br>Antonim (lalawanan kecap) tina kecap <strong>bersih</strong> nyaéta ....",
+          options: ["A. Rapih", "B. Kotor", "C. Seungit", "D. Caang"],
+          correctIndex: 1,
+          optionExplanations: [
+            "Salah: 'Rapih' sarua hadéna jeung bersih.",
+            "Benar: Antonim (lawan kata) tina 'bersih' nyaéta 'kotor' (atawa rungkang/bala).",
+            "Salah: 'Seungit' hartina harum.",
+            "Salah: 'Caang' hartina terang (lawanna poék)."
+          ],
+          indicator: "Murid dapat mengidentifikasi antonim atau lawan kata dalam kalimat.",
+          theory: "Antonim tina kecap <strong>bersih</strong> nyaéta <strong>kotor</strong>."
+        },
+        {
+          id: "E14", num: 14, kisiNo: "14", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "Mana kecap di handap ieu anu kaasup kana <strong>kecap rajékan dwimurni</strong>?",
+          options: ["A. Korsi-korsi", "B. Luak-lieuk", "C. Sesepuh", "D. Bubuahan"],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: 'Korsi-korsi' diulang sagemblengna tina kecap asal 'korsi' tanpa robah sora.",
+            "Salah: 'Luak-lieuk' robah sora vokalna (dwiréka).",
+            "Salah: 'Sesepuh' diulang engang mimitina (dwipurwa).",
+            "Salah: 'Bubuahan' kaasup rajékan dwipurwa nu maké rarangken -an."
+          ],
+          indicator: "Murid dapat menunjukkan kata ulang yang tepat pada kata rajekan dwimurni.",
+          theory: "Kecap rajékan dwimurni ngulang kecap asal sacara utuh: <strong>korsi-korsi</strong>, <strong>guru-guru</strong>, <strong>murid-murid</strong>."
+        },
+        {
+          id: "E15", num: 15, kisiNo: "15", type: "pg",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "Kalimah mana anu ngandung <strong>kecap rajékan dwimurni</strong>?",
+          options: [
+            "A. Murid-murid keur baris di lapang sakola.",
+            "B. Siti keur sasapu di buruan imah.",
+            "C. Mang Ujang keur macul di sawah.",
+            "D. Bibi meuli béas di warung."
+          ],
+          correctIndex: 0,
+          optionExplanations: [
+            "Benar: Kecap 'murid-murid' mangrupa kecap rajékan dwimurni tina kecap asal 'murid'.",
+            "Salah: 'Sasapu' nyaéta kecap rajékan dwipurwa.",
+            "Salah: Teu aya kecap ulang dina kalimah C.",
+            "Salah: Teu aya kecap ulang dina kalimah D."
+          ],
+          indicator: "Murid dapat mengidentifikasi kalimat yang memiliki unsur kata ulang di dalam rajekan dwimurni.",
+          theory: "Kecap <strong>murid-murid</strong> nuduhkeun loba murid, dijieun ku cara ngulang kecap 'murid' sacara utuh (dwimurni)."
+        },
+
+        // --- ISIAN SINGKAT SET 2 (NO. 16 - 25 / KISI NO. 21 - 30) ---
+        {
+          id: "E16", num: 16, kisiNo: "21", type: "isian",
+          theme: "Tema 1: Kawih & Perasaan",
+          stimulusId: null,
+          question: "<em>\"Urang kudu <strong>hormat</strong> ka kolot jeung ka ibu/bapa guru.\"</em><br>Kalimah di luhur ngandung makna ....",
+          acceptedAnswers: ["nasihat", "nasehat", "piwuruk", "papatah", "anjuran"],
+          modelAnswer: "Nasihat (dina Bahasa Sunda disebut piwuruk / papatah)",
+          indicator: "Murid dapat mengidentifikasi harti kecap/arti kata pada sebuah kalimat yang mengandung makna sebuah nasihat.",
+          theory: "Kalimah anu ngajak urang pikeun milampah kahadéan disebut kalimah <strong>piwuruk</strong> atawa <strong>nasihat</strong>."
+        },
+        {
+          id: "E17", num: 17, kisiNo: "22", type: "isian",
+          theme: "Tema 2: Kecap Pananya & Tata Tulis",
+          stimulusId: null,
+          question: "<em>\"<strong>Saha</strong> ngaran wali kelas 3 SD téh?\"</em><br>Kecap pananya <strong>saha</strong> digunakeun pikeun nanyakeun ....",
+          acceptedAnswers: ["jalma", "orang", "manusia", "nama orang", "ngaran jalma"],
+          modelAnswer: "Jalma (orang)",
+          indicator: "Murid dapat menjelaskan kata tanya yang terdapat dalam teks kalimat.",
+          theory: "Kecap pananya <strong>saha</strong> (siapa) digunakeun pikeun nanyakeun <strong>jalma</strong> (orang)."
+        },
+        {
+          id: "E18", num: 18, kisiNo: "23", type: "isian",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Alat pikeun nepak kok dina olahraga badminton anu boga gagang jeung senar disebut ....",
+          acceptedAnswers: ["raket", "rakét"],
+          modelAnswer: "Rakét",
+          indicator: "Murid dapat menjelaskan nama peralatan untuk olahraga badminton.",
+          theory: "<strong>Rakét</strong> nyaéta alat utama pamaén badminton pikeun nepak kok."
+        },
+        {
+          id: "E19", num: 19, kisiNo: "24", type: "isian",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: "gotong_royong_piket",
+          question: "Mupus tulisan dina papan tulis, nyapu lantai, jeung meresihan méja ku murid anu tugas poé éta kaasup kagiatan ....",
+          acceptedAnswers: ["piket kelas", "pikét kelas", "piket", "pikét"],
+          modelAnswer: "Pikét kelas",
+          indicator: "Murid dapat menjelaskan nama kegiatan yang dilakukan di kelas.",
+          theory: "<strong>Pikét kelas</strong> ngajaga ruang kelas tetep bersih jeung sehat pikeun diajar."
+        },
+        {
+          id: "E20", num: 20, kisiNo: "25", type: "isian",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Gawé babarengan tanpa pamrih pikeun kapentingan babarengan disebut ....",
+          acceptedAnswers: ["gotong royong", "sauyunan", "sabilulungan", "kerja bakti"],
+          modelAnswer: "Gotong royong",
+          indicator: "Murid dapat mengidentifikasi definisi dari bergotong royong.",
+          theory: "<strong>Gotong royong</strong> nyaéta gawé babarengan sangkan pagawéan gancang réngsé."
+        },
+        {
+          id: "E21", num: 21, kisiNo: "26", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "Lengkepan kalimah ieu ku kecap rajékan dwimurni tina kecap <strong>kembang</strong>!<br><em>\"Di taman sakola loba ... anu aréndah warnana.\"</em>",
+          acceptedAnswers: ["kembang-kembang", "kembang kembang"],
+          modelAnswer: "kembang-kembang",
+          indicator: "Murid dapat mengidentifikasi kecap rajekan dwimurni dengan melengkapi kalimat yang kosong.",
+          theory: "Kecap rajékan dwimurni tina kecap <strong>kembang</strong> nyaéta <strong>kembang-kembang</strong>."
+        },
+        {
+          id: "E22", num: 22, kisiNo: "27", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Peuting mah kaayaan téh <strong>poék</strong>, ari beurang mah kaayaan téh ....\"</em><br>Antonim tina kecap <strong>poék</strong> nyaéta ....",
+          acceptedAnswers: ["caang", "terang"],
+          modelAnswer: "Caang",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Antonim tina kecap <strong>poék</strong> (gelap) nyaéta <strong>caang</strong> (terang)."
+        },
+        {
+          id: "E23", num: 23, kisiNo: "28", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Tali pramuka téh <strong>panjang</strong>, ari patlot anu geus diraut mah ....\"</em><br>Antonim tina kecap <strong>panjang</strong> nyaéta ....",
+          acceptedAnswers: ["pondok", "pendek", "péndék"],
+          modelAnswer: "Pondok",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Antonim tina kecap <strong>panjang</strong> dina Bahasa Sunda nyaéta <strong>pondok</strong>."
+        },
+        {
+          id: "E24", num: 24, kisiNo: "29", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Gajah mah awakna <strong>gedé</strong>, ari sireum mah awakna ....\"</em><br>Antonim tina kecap <strong>gedé</strong> nyaéta ....",
+          acceptedAnswers: ["leutik", "kecil"],
+          modelAnswer: "Leutik",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Antonim tina kecap <strong>gedé</strong> (besar) nyaéta <strong>leutik</strong> (kecil)."
+        },
+        {
+          id: "E25", num: 25, kisiNo: "30", type: "isian",
+          theme: "Tema 4: Sinonim, Antonim & Rajékan",
+          stimulusId: null,
+          question: "<em>\"Kapas mah karasana <strong>hampang</strong>, ari batu gedé mah karasana ....\"</em><br>Antonim tina kecap <strong>hampang</strong> nyaéta ....",
+          acceptedAnswers: ["beurat", "berat"],
+          modelAnswer: "Beurat",
+          indicator: "Murid dapat menjelaskan antonim/lawan kata pada kalimat.",
+          theory: "Antonim tina kecap <strong>hampang</strong> (ringan) nyaéta <strong>beurat</strong> (berat)."
+        },
+
+        // --- ESAI SET 2 (NO. 26 - 30 / KISI NO. 31 - 35) ---
+        {
+          id: "E26", num: 26, kisiNo: "31", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Naon harti kecap <strong>silih tulungan</strong> dina kagiatan gotong royong? Jelaskeun mangpaatna!",
+          modelAnswer: "Silih tulungan hartina saling menolong atawa saling membantu sasama. Mangpaatna nyaéta pagawéan anu hésé jadi gampang, silaturahmi jadi raket, sarta hirup jadi rukun.",
+          keyConcepts: [
+            "Menjelaskan arti silih tulungan yaitu saling menolong/membantu",
+            "Menyebutkan manfaat pekerjaan menjadi ringan/cepat selesai",
+            "Menyebutkan manfaat mempererat kerukunan/persaudaraan"
+          ],
+          indicator: "Murid dapat mengidentifikasi harti kecap/arti kata yang terkandung dalam unsur gotong royong.",
+          theory: "<strong>Silih tulungan</strong> nyaéta sikep silih bantu antara sasama tanpa ngabéda-bédakeun."
+        },
+        {
+          id: "E27", num: 27, kisiNo: "32", type: "esai",
+          theme: "Tema 3: Olahraga & Kawih Badminton",
+          stimulusId: "badminton_stimulus",
+          question: "Susun kecap acak ieu jadi kalimah lirik kawih badminton anu bener, tuluy jelaskeun maksudna!<br>Kecap acak: <strong>nét – ngaliwatan – luhur – ngapung – kok</strong>",
+          modelAnswer: "Susunan anu bener: 'Kok ngapung luhur ngaliwatan nét'. Maksudna nyaéta kok anu ditepak ku rakét ngapung ka luhur meuntas (ngaliwatan) jaring nét ka widang lawan.",
+          keyConcepts: [
+            "Menyusun kalimat dengan tepat: 'Kok ngapung luhur ngaliwatan nét'",
+            "Menjelaskan maksud lirik yaitu kok terbang tinggi melewati jaring/net badminton"
+          ],
+          indicator: "Murid dapat menjelaskan isi lirik pada kawih badminton di dalam bentuk penyusunan kata acak.",
+          theory: "Dina permainan badminton, kok kudu ditepak sangkan <strong>ngapung luhur ngaliwatan nét</strong>."
+        },
+        {
+          id: "E28", num: 28, kisiNo: "33", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: "gotong_royong_piket",
+          question: "Jelaskeun 3 parabot (alat) pikét kelas sarta cara ngagunakeunana sangkan kelas tetep bersih!",
+          modelAnswer: "1. Sapu injuk dipaké pikeun nyapu runtah jeung kekebul dina lantai. 2. Pengki dipaké pikeun nyokot runtah anu geus dikumpulkeun tuluy dipiceun kana tempat runtah. 3. Pamupus dipaké pikeun mupus papan tulis sanggeus pangajaran réngsé.",
+          keyConcepts: [
+            "Menyebutkan 3 alat piket kelas",
+            "Menjelaskan cara menggunakan masing-masing alat piket kelas dengan benar"
+          ],
+          indicator: "Murid dapat menjelaskan peralatan yang digunakan untuk piket kelas.",
+          theory: "Ngagunakeun alat pikét kelas kalayan bener ngajadikeun ruang kelas bersih, rapih, jeung séhat."
+        },
+        {
+          id: "E29", num: 29, kisiNo: "34", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Naha tugas ngabersihan buruan sakola leuwih hadé dipigawé ku cara <strong>gotong royong</strong> tibatan sorangan? Jelaskeun alesanna sarta béré 2 contona!",
+          modelAnswer: "Sabab buruan sakola téh lega, lamun dipigawé ku gotong royong bakal leuwih hampang, teu capé teuing, jeung gancang réngsé. Contona: babarengan nyabutan jukut liar jeung sasapu daun garing di buruan sakola.",
+          keyConcepts: [
+            "Menjelaskan alasan gotong royong membuat pekerjaan ringan dan cepat selesai",
+            "Memberikan minimal 2 contoh tugas membersihkan halaman sekolah"
+          ],
+          indicator: "Murid dapat mengidentifikasi tugas yang diselesaikan secara bergotong royong.",
+          theory: "Gotong royong ngajadikeun pagawéan anu beurat jeung lega jadi hampang tur gancang réngsé."
+        },
+        {
+          id: "E30", num: 30, kisiNo: "35", type: "esai",
+          theme: "Tema 5: Pikét Kelas & Gotong Royong",
+          stimulusId: null,
+          question: "Sebutkeun 3 conto kagiatan anu dilakukeun sacara <strong>berkelompok</strong> di kelas atawa di buruan sakola!",
+          modelAnswer: "1. Kerja kelompok nyieun karajinan tangan (prakarya). 2. Pikét ngabersihan kelas babarengan. 3. Kaulinan tradisional (saperti gobag sodor atawa tarik tambang) dina jam olahraga.",
+          keyConcepts: [
+            "Menjelaskan 3 contoh kegiatan kelompok di kelas atau halaman sekolah",
+            "Kegiatan relevan dengan konteks siswa SD"
+          ],
+          indicator: "Murid dapat mengidentifikasi kegiatan yang dilakukan secara berkelompok.",
+          theory: "Kagiatan berkelompok ngajarkeun kerja sama, tanggung jawab, jeung silih ajénan."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "basun_kls3_asas_2026_state_v2";
+    const API_KEY_STORAGE = "gemini_api_key_basun_kls3";
+
+    let appState = {
+      mode: "practice", // 'practice' | 'exam'
+      currentIndex: {
+        practice: 0,
+        exam: 0
+      },
+      answers: {
+        practice: {},
+        exam: {}
+      },
+      examStatus: {
+        started: false,
+        finished: false,
+        secondsRemaining: 3600 // 60 minutes
+      }
+    };
+
+    let examTimerInterval = null;
+    let themeChartInstance = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            currentIndex: { ...appState.currentIndex, ...(parsed.currentIndex || {}) },
+            answers: {
+              practice: { ...(parsed.answers?.practice || {}) },
+              exam: { ...(parsed.answers?.exam || {}) }
+            },
+            examStatus: { ...appState.examStatus, ...(parsed.examStatus || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn("Gagal memuat state dari localStorage:", e);
+      }
+      updateApiStatusDot();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Gagal menyimpan state ke localStorage:", e);
+      }
+    }
+
+    function getApiKey() {
+      return (localStorage.getItem(API_KEY_STORAGE) || "").replace(/\s+/g, "").trim();
+    }
+
+    function updateApiStatusDot() {
+      const dot = document.getElementById("api-status-dot");
+      if (!dot) return;
+      if (getApiKey().length > 10) {
+        dot.classList.remove("bg-rose-400");
+        dot.classList.add("bg-emerald-400");
+      } else {
+        dot.classList.remove("bg-emerald-400");
+        dot.classList.add("bg-rose-400");
+      }
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATION & UTILITY ACTIONS (COPY HTML, DOWNLOAD, RESET)
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-800 text-white border-slate-700",
+        success: "bg-emerald-700 text-white border-emerald-600",
+        warning: "bg-amber-600 text-white border-amber-500",
+        error: "bg-rose-700 text-white border-rose-600"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-bold flex items-center gap-2 fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function copyFullHTML() {
+      try {
+        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const textarea = document.createElement("textarea");
+        textarea.value = fullHtml;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast("Seluruh kode HTML berhasil disalin ke clipboard!", "success");
+        } else {
+          showToast("Gagal menyalin otomatis. Silakan gunakan tombol Unduh index.html.", "warning");
+        }
+      } catch (err) {
+        showToast("Terjadi kendala saat menyalin HTML.", "error");
+      }
+    }
+
+    function downloadFullHTML() {
+      try {
+        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File index.html berhasil diunduh!", "success");
+      } catch (err) {
+        showToast("Gagal mengunduh file index.html.", "error");
+      }
+    }
+
+    // Modals Controls
+    function openResetModal() { document.getElementById("reset-modal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.add("hidden"); }
+    function confirmResetProgress() {
+      appState.answers = { practice: {}, exam: {} };
+      appState.currentIndex = { practice: 0, exam: 0 };
+      appState.examStatus = { started: false, finished: false, secondsRemaining: 3600 };
+      saveState();
+      closeResetModal();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      hideResultsSummary();
+      renderApp();
+      showToast("Progres belajar telah direset ke awal.", "success");
+    }
+
+    function openApiKeyModal() {
+      document.getElementById("apikey-input").value = getApiKey();
+      const testBox = document.getElementById("apikey-test-result");
+      if (testBox) {
+        testBox.classList.add("hidden");
+        testBox.innerHTML = "";
+      }
+      document.getElementById("apikey-modal").classList.remove("hidden");
+    }
+    function closeApiKeyModal() { document.getElementById("apikey-modal").classList.add("hidden"); }
+    function saveApiKey() {
+      const val = document.getElementById("apikey-input").value.replace(/\s+/g, "").trim();
+      localStorage.setItem(API_KEY_STORAGE, val);
+      cachedDetectedModels = null;
+      cachedForKey = "";
+      updateApiStatusDot();
+      closeApiKeyModal();
+      showToast(val ? "Gemini API Key berhasil disimpan!" : "API Key kosong (Mode Self-Assessment aktif).", "success");
+    }
+    function clearApiKey() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      cachedDetectedModels = null;
+      cachedForKey = "";
+      document.getElementById("apikey-input").value = "";
+      const testBox = document.getElementById("apikey-test-result");
+      if (testBox) testBox.classList.add("hidden");
+      updateApiStatusDot();
+      closeApiKeyModal();
+      showToast("API Key dihapus dari browser.", "info");
+    }
+
+    function openSilabusModal() { document.getElementById("silabus-modal").classList.remove("hidden"); }
+    function closeSilabusModal() { document.getElementById("silabus-modal").classList.add("hidden"); }
+
+    // =========================================================================
+    // 5. MODE SWITCHING & EXAM TIMER
+    // =========================================================================
+    function switchMode(newMode) {
+      if (appState.mode === newMode) return;
+      appState.mode = newMode;
+      if (newMode === "exam" && !appState.examStatus.started && !appState.examStatus.finished) {
+        appState.examStatus.started = true;
+        startExamTimer();
+      }
+      saveState();
+      hideResultsSummary();
+      renderApp();
+    }
+
+    function startExamTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        if (appState.examStatus.finished) {
+          clearInterval(examTimerInterval);
+          return;
+        }
+        if (appState.examStatus.secondsRemaining > 0) {
+          appState.examStatus.secondsRemaining--;
+          saveState();
+          updateTimerDisplay();
+        } else {
+          clearInterval(examTimerInterval);
+          showToast("Waktu ujian 60 menit telah habis! Mengumpulkan jawaban otomatis...", "warning");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById("exam-timer-display");
+      if (!display) return;
+      const secs = Math.max(0, appState.examStatus.secondsRemaining);
+      const mins = Math.floor(secs / 60);
+      const remSecs = secs % 60;
+      display.textContent = `${String(mins).padStart(2, "0")}:${String(remSecs).padStart(2, "0")}`;
+    }
+
+    function openSubmitExamModal() {
+      const questions = QUESTION_BANK.exam;
+      const ansMap = appState.answers.exam;
+      const answeredCount = questions.filter(q => {
+        const a = ansMap[q.id];
+        return a && a.userAnswer !== undefined && a.userAnswer !== "" && a.userAnswer !== null;
+      }).length;
+      document.getElementById("submit-exam-summary-text").innerHTML =
+        `Kamu telah menjawab <strong>${answeredCount} dari 30 soal</strong>.<br>Setelah dikumpulkan, skor total, evaluasi esai, serta pembahasan kisi-kisi akan ditampilkan.`;
+      document.getElementById("submit-exam-modal").classList.remove("hidden");
+    }
+
+    function closeSubmitExamModal() {
+      document.getElementById("submit-exam-modal").classList.add("hidden");
+    }
+
+    async function finishExam() {
+      closeSubmitExamModal();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      appState.examStatus.finished = true;
+
+      const examQuestions = QUESTION_BANK.exam;
+      examQuestions.forEach(q => {
+        const rec = appState.answers.exam[q.id] || {};
+        if (q.type === "pg") {
+          const isCorrect = rec.userAnswer === q.correctIndex;
+          appState.answers.exam[q.id] = {
+            ...rec,
+            isChecked: true,
+            isCorrect,
+            score: isCorrect ? 100 : 0
+          };
+        } else if (q.type === "isian") {
+          const isCorrect = checkShortAnswerMatch(rec.userAnswer || "", q.acceptedAnswers);
+          appState.answers.exam[q.id] = {
+            ...rec,
+            isChecked: true,
+            isCorrect,
+            score: isCorrect ? 100 : 0
+          };
+        }
+      });
+
+      saveState();
+      renderApp();
+      showResultsSummary();
+
+      const apiKey = getApiKey();
+      if (apiKey) {
+        const essayQuestions = examQuestions.filter(q => q.type === "esai");
+        for (const eq of essayQuestions) {
+          const rec = appState.answers.exam[eq.id];
+          if (rec && rec.userAnswer && rec.userAnswer.trim().length > 0 && !rec.aiFeedback) {
+            await evaluateEssayWithGemini("exam", eq, rec.userAnswer, true);
+          }
+        }
+        showResultsSummary();
+      }
+    }
+
+    // =========================================================================
+    // 6. CORE RENDERING ENGINE
+    // =========================================================================
+    function renderApp() {
+      const mode = appState.mode;
+      const questions = QUESTION_BANK[mode];
+      const idx = appState.currentIndex[mode] || 0;
+      const currentQ = questions[idx];
+
+      const tabPractice = document.getElementById("tab-practice");
+      const tabExam = document.getElementById("tab-exam");
+      const practiceBadge = document.getElementById("practice-progress-badge");
+      const examControls = document.getElementById("exam-controls");
+      const navModeLabel = document.getElementById("nav-mode-label");
+
+      if (mode === "practice") {
+        tabPractice.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-amber-400 text-emerald-950 shadow-sm";
+        tabExam.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-emerald-100 hover:text-white";
+        practiceBadge.classList.remove("hidden");
+        examControls.classList.add("hidden");
+        navModeLabel.textContent = "Set 1 • Latihan";
+      } else {
+        tabExam.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-amber-400 text-emerald-950 shadow-sm";
+        tabPractice.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-emerald-100 hover:text-white";
+        practiceBadge.classList.add("hidden");
+        examControls.classList.remove("hidden");
+        navModeLabel.textContent = appState.examStatus.finished ? "Set 2 • Selesai" : "Set 2 • Simulasi";
+        updateTimerDisplay();
+        const btnSubmit = document.getElementById("btn-submit-exam");
+        if (appState.examStatus.finished) {
+          btnSubmit.textContent = "Lihat Hasil Ujian";
+          btnSubmit.onclick = showResultsSummary;
+        } else {
+          btnSubmit.textContent = "Selesai & Kumpulkan Ujian";
+          btnSubmit.onclick = openSubmitExamModal;
+        }
+      }
+
+      const answeredCount = questions.filter(q => {
+        const a = appState.answers[mode][q.id];
+        return a && a.userAnswer !== undefined && a.userAnswer !== "" && a.userAnswer !== null;
+      }).length;
+      document.getElementById("header-answered-count").textContent = answeredCount;
+
+      renderNavGrid(mode, questions, idx);
+      renderStimulus(currentQ.stimulusId);
+
+      // Render Question Metadata (WITHOUT Indicator text before answering!)
+      document.getElementById("q-number-badge").textContent = `Soal No. ${currentQ.num}`;
+      const typeMap = { pg: "Pilihan Ganda", isian: "Isian Singkat", esai: "Uraian / Esai" };
+      document.getElementById("q-type-badge").textContent = typeMap[currentQ.type];
+      document.getElementById("q-theme-badge").textContent = currentQ.theme;
+
+      document.getElementById("q-prompt").innerHTML = currentQ.question;
+      renderAnswerArea(mode, currentQ);
+      renderFeedbackAndIndicatorBox(mode, currentQ);
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      const btnNext = document.getElementById("btn-next");
+      const btnReport = document.getElementById("btn-view-report");
+      if (idx === questions.length - 1) {
+        btnNext.classList.add("hidden");
+        btnReport.classList.remove("hidden");
+      } else {
+        btnNext.classList.remove("hidden");
+        btnReport.classList.add("hidden");
+      }
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById("question-card"), {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }]
+        });
+      }
+    }
+
+    function renderStimulus(stimulusId) {
+      const container = document.getElementById("stimulus-container");
+      if (!stimulusId || !STIMULI[stimulusId]) {
+        container.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+      const stim = STIMULI[stimulusId];
+      container.classList.remove("hidden");
+      container.innerHTML = `
+        <div class="px-5 py-3 bg-amber-100/70 border-b border-amber-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📖</span>
+            <h3 class="font-display font-extrabold text-amber-950 text-xs sm:text-sm">${stim.title}</h3>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-amber-800 border border-amber-200 shrink-0">
+            ${stim.badge}
+          </span>
+        </div>
+        <div class="p-4 sm:p-5">
+          ${stim.html}
+        </div>
+      `;
+    }
+
+    function renderNavGrid(mode, questions, activeIdx) {
+      const gridPg = document.getElementById("nav-grid-pg");
+      const gridIsian = document.getElementById("nav-grid-isian");
+      const gridEsai = document.getElementById("nav-grid-esai");
+      gridPg.innerHTML = "";
+      gridIsian.innerHTML = "";
+      gridEsai.innerHTML = "";
+
+      const isExamInProgress = mode === "exam" && !appState.examStatus.finished;
+
+      questions.forEach((q, idx) => {
+        const rec = appState.answers[mode][q.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.num;
+        btn.onclick = () => {
+          appState.currentIndex[mode] = idx;
+          saveState();
+          renderApp();
+        };
+
+        let styleClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";
+        if (rec && rec.userAnswer !== undefined && rec.userAnswer !== "" && rec.userAnswer !== null) {
+          if (isExamInProgress) {
+            styleClass = "bg-amber-400 text-emerald-950 border-amber-500 font-extrabold";
+          } else if (rec.isChecked) {
+            if (rec.isCorrect || (typeof rec.score === "number" && rec.score >= 70)) {
+              styleClass = "bg-emerald-500 text-white border-emerald-600 font-bold";
+            } else {
+              styleClass = "bg-rose-500 text-white border-rose-600 font-bold";
+            }
+          } else {
+            styleClass = "bg-amber-200 text-amber-900 border-amber-300 font-bold";
+          }
+        }
+
+        if (idx === activeIdx) {
+          styleClass += " ring-2 ring-offset-1 ring-indigo-600 scale-105";
+        }
+
+        btn.className = `h-9 rounded-xl border text-xs font-semibold transition flex items-center justify-center ${styleClass}`;
+
+        if (q.num <= 15) gridPg.appendChild(btn);
+        else if (q.num <= 25) gridIsian.appendChild(btn);
+        else gridEsai.appendChild(btn);
+      });
+    }
+
+    function renderAnswerArea(mode, q) {
+      const area = document.getElementById("q-answer-area");
+      const rec = appState.answers[mode][q.id] || {};
+      const isExamActive = mode === "exam" && !appState.examStatus.finished;
+      const isLocked = mode === "exam" && appState.examStatus.finished;
+
+      if (q.type === "pg") {
+        area.innerHTML = q.options.map((optText, optIdx) => {
+          const isSelected = rec.userAnswer === optIdx;
+          let btnStyle = "bg-white hover:bg-slate-50 border-slate-200 text-slate-800";
+          let badgeStyle = "bg-slate-100 text-slate-600";
+
+          if (!isExamActive && rec.isChecked) {
+            if (optIdx === q.correctIndex) {
+              btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500";
+              badgeStyle = "bg-emerald-600 text-white";
+            } else if (isSelected && optIdx !== q.correctIndex) {
+              btnStyle = "bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500";
+              badgeStyle = "bg-rose-600 text-white";
+            }
+          } else if (isSelected) {
+            btnStyle = "bg-amber-50 border-amber-500 text-amber-950 ring-1 ring-amber-500";
+            badgeStyle = "bg-amber-500 text-white";
+          }
+
+          const letter = ["A", "B", "C", "D"][optIdx];
+          const cleanLabel = optText.replace(/^[A-D]\.\s*/, "");
+
+          return `
+            <button type="button" ${isLocked ? "disabled" : ""} onclick="selectMcOption('${q.id}', ${optIdx})"
+              class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center gap-3.5 ${btnStyle}">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-extrabold text-sm shrink-0 ${badgeStyle}">
+                ${letter}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-snug flex-1">${cleanLabel}</span>
+              ${!isExamActive && rec.isChecked && optIdx === q.correctIndex ? '<span class="text-emerald-600 font-bold text-sm">✓</span>' : ''}
+              ${!isExamActive && rec.isChecked && isSelected && optIdx !== q.correctIndex ? '<span class="text-rose-600 font-bold text-sm">✕</span>' : ''}
+            </button>
+          `;
+        }).join("");
+        return;
+      }
+
+      if (q.type === "isian") {
+        const val = rec.userAnswer || "";
+        area.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-1.5 items-center">
+              <span class="text-[11px] font-bold text-slate-400 mr-1">Sisipkan Aksara Sunda:</span>
+              ${['é', 'É', 'eu', 'EU'].map(ch => `
+                <button type="button" ${isLocked ? "disabled" : ""} onclick="insertCharToInput('short-answer-input', '${ch}')"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 border border-slate-200 text-xs font-bold transition">
+                  ${ch}
+                </button>
+              `).join("")}
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="short-answer-input" type="text" ${isLocked ? "disabled" : ""}
+                value="${escapeHtml(val)}"
+                oninput="handleShortAnswerInput('${q.id}', this.value)"
+                onkeydown="if(event.key==='Enter'){ event.preventDefault(); checkShortAnswer('${q.id}'); }"
+                placeholder="Ketik jawaban singkatmu di sini..."
+                class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm sm:text-base font-semibold text-slate-800" />
+              ${!isExamActive && !isLocked ? `
+                <button type="button" onclick="checkShortAnswer('${q.id}')"
+                  class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition shrink-0">
+                  Periksa Jawaban
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (q.type === "esai") {
+        const val = rec.userAnswer || "";
+        const quickSymbols = ['é', 'É', 'eu', '×', '÷', '²', '³', '√', '±', '≈', '→', '°', 'Δ', 'π'];
+        area.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-slate-500 px-1.5">Simbol Bantu:</span>
+              ${quickSymbols.map(sym => `
+                <button type="button" ${isLocked ? "disabled" : ""} onclick="insertCharToInput('essay-answer-textarea', '${sym}')"
+                  class="min-w-[28px] h-7 px-2 rounded-lg bg-white hover:bg-amber-100 text-slate-700 hover:text-amber-900 border border-slate-200 text-xs font-bold shadow-2xs transition">
+                  ${sym}
+                </button>
+              `).join("")}
+            </div>
+
+            <textarea id="essay-answer-textarea" rows="4" ${isLocked ? "disabled" : ""}
+              oninput="handleEssayInput('${q.id}', this.value)"
+              placeholder="Tuliskan penjelasan jawabanmu secara lengkap di sini..."
+              class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm sm:text-base text-slate-800 leading-relaxed">${escapeHtml(val)}</textarea>
+
+            ${!isExamActive ? `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" id="btn-eval-essay-${q.id}" onclick="triggerEssayEvaluation('${q.id}')"
+                  class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                  <span>✨</span> Periksa & Nilai dengan AI
+                </button>
+                <button type="button" onclick="toggleSelfAssessment('${q.id}')"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                  📋 Kunci & Penilaian Mandiri
+                </button>
+              </div>
+            ` : `
+              <p class="text-xs text-slate-500 italic">
+                *Jawaban esaimu tersimpan otomatis dan akan dinilai setelah ujian dikumpulkan.
+              </p>
+            `}
+          </div>
+        `;
+      }
+    }
+
+    function renderFeedbackAndIndicatorBox(mode, q) {
+      const box = document.getElementById("q-feedback-area");
+      const rec = appState.answers[mode][q.id];
+
+      if (mode === "exam" && !appState.examStatus.finished) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      if (!rec || !rec.isChecked) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      let feedbackHtml = "";
+
+      if (q.type === "pg") {
+        const chosenIdx = rec.userAnswer;
+        const isCorrect = chosenIdx === q.correctIndex;
+        const chosenReason = q.optionExplanations[chosenIdx] || "";
+        const correctLetter = ["A", "B", "C", "D"][q.correctIndex];
+
+        feedbackHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/90 border-emerald-200' : 'bg-rose-50/90 border-rose-200'} space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="text-xl">${isCorrect ? '🎉' : '💡'}</span>
+              <div class="space-y-1 flex-1">
+                <h4 class="font-display font-extrabold text-sm sm:text-base ${isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                  ${isCorrect ? 'Alus Pisan! Jawabanmu Bener!' : `Kurang Tepat — Jawaban anu bener nyaéta ${correctLetter}`}
+                </h4>
+                <p class="text-xs sm:text-sm ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} leading-relaxed">
+                  ${chosenReason}
+                </p>
+              </div>
+            </div>
+
+            <details class="bg-white/80 rounded-xl border border-slate-200/80 p-3 text-xs">
+              <summary class="font-bold text-slate-700 cursor-pointer select-none">
+                🔍 Bedah Alasan Seluruh Pilihan (A, B, C, dan D)
+              </summary>
+              <ul class="mt-2.5 space-y-1.5 text-slate-600 border-t border-slate-100 pt-2">
+                ${q.options.map((opt, i) => `
+                  <li class="${i === q.correctIndex ? 'text-emerald-800 font-semibold' : ''}">
+                    <strong>${opt}</strong> — ${q.optionExplanations[i]}
+                  </li>
+                `).join("")}
+              </ul>
+            </details>
+          </div>
+        `;
+      }
+
+      if (q.type === "isian") {
+        const isCorrect = rec.isCorrect;
+        feedbackHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/90 border-emerald-200' : 'bg-amber-50/90 border-amber-200'} space-y-2">
+            <div class="flex items-start gap-3">
+              <span class="text-xl">${isCorrect ? '🌟' : '📝'}</span>
+              <div class="space-y-1">
+                <h4 class="font-display font-extrabold text-sm sm:text-base ${isCorrect ? 'text-emerald-900' : 'text-amber-900'}">
+                  ${isCorrect ? 'Bener Pisan!' : 'Hayu Urang Pariksa Deui!'}
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-700">
+                  Jawaban kamu: <strong>${escapeHtml(rec.userAnswer || "(Kosong)")}</strong>
+                </p>
+                <p class="text-xs sm:text-sm text-emerald-800 font-semibold">
+                  Kunci Jawaban: ${q.modelAnswer}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.type === "esai") {
+        const score = typeof rec.score === "number" ? rec.score : 0;
+        const ai = rec.aiFeedback;
+        const checkedIndices = rec.selfCheckedIndices || [];
+
+        feedbackHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl border border-indigo-200 bg-indigo-50/60 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="font-display font-extrabold text-sm sm:text-base text-indigo-950 flex items-center gap-2">
+                <span>📊</span> Hasil Evaluasi Jawaban Esai
+              </h4>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${score >= 70 ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                Skor Esai: ${score} / 100
+              </span>
+            </div>
+
+            ${ai ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                  <p class="font-bold mb-1">✅ Poin yang Sudah Tepat:</p>
+                  <p class="leading-relaxed">${escapeHtml(ai.correctPoints)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                  <p class="font-bold mb-1">💡 Konsep yang Masih Terlewat:</p>
+                  <p class="leading-relaxed">${escapeHtml(ai.missedPoints)}</p>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-indigo-100 text-xs text-slate-700 space-y-1.5">
+                <p class="font-bold text-indigo-900">💬 Feedback Tutor AI ${ai.modelUsed ? `(<span class="font-mono text-[11px]">${escapeHtml(ai.modelUsed)}</span>)` : ""}:</p>
+                <p class="leading-relaxed">${escapeHtml(ai.constructiveFeedback)}</p>
+              </div>
+            ` : ''}
+
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 text-xs">
+              <div>
+                <p class="font-bold text-slate-800 mb-1">📖 Jawaban Model (Referensi Ideal):</p>
+                <p class="text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">${q.modelAnswer}</p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800 mb-1.5">☑️ Checklist Konsep Kunci (Penilaian Mandiri):</p>
+                <div class="space-y-1.5">
+                  ${q.keyConcepts.map((kc, kIdx) => {
+                    const isTicked = checkedIndices.includes(kIdx);
+                    return `
+                      <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                        <input type="checkbox" ${isTicked ? "checked" : ""}
+                          onchange="toggleConceptCheck('${q.id}', ${kIdx})"
+                          class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                        <span class="text-slate-700 leading-snug">${kc}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const indicatorAndTheoryHtml = `
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-800 text-slate-100 space-y-2.5 shadow-xs">
+          <div class="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+            <span>🎯</span>
+            <span>Indikator Kisi-Kisi (No. ${q.kisiNo})</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white font-medium leading-relaxed">
+            ${q.indicator}
+          </p>
+          <div class="pt-2.5 border-t border-slate-700/80">
+            <p class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-1">
+              📚 Konsep Teori & Materi Bahasa Sunda Kelas 3
+            </p>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              ${q.theory}
+            </p>
+          </div>
+        </div>
+      `;
+
+      box.innerHTML = feedbackHtml + indicatorAndTheoryHtml;
+    }
+
+    // =========================================================================
+    // 7. ANSWER HANDLERS (PG, ISIAN, ESAI)
+    // =========================================================================
+    function selectMcOption(qId, optIdx) {
+      const mode = appState.mode;
+      const q = QUESTION_BANK[mode].find(item => item.id === qId);
+      if (!q) return;
+
+      if (mode === "exam") {
+        if (appState.examStatus.finished) return;
+        appState.answers.exam[qId] = {
+          userAnswer: optIdx,
+          isChecked: false
+        };
+      } else {
+        const isCorrect = optIdx === q.correctIndex;
+        appState.answers.practice[qId] = {
+          userAnswer: optIdx,
+          isChecked: true,
+          isCorrect,
+          score: isCorrect ? 100 : 0
+        };
+      }
+      saveState();
+      renderApp();
+    }
+
+    function normalizeSundaText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function checkShortAnswerMatch(userStr, acceptedList) {
+      const normUser = normalizeSundaText(userStr);
+      if (!normUser) return false;
+      return acceptedList.some(acc => {
+        const normAcc = normalizeSundaText(acc);
+        return normUser === normAcc || normUser.includes(normAcc);
+      });
+    }
+
+    function handleShortAnswerInput(qId, val) {
+      const mode = appState.mode;
+      const prev = appState.answers[mode][qId] || {};
+      appState.answers[mode][qId] = {
+        ...prev,
+        userAnswer: val,
+        isChecked: mode === "practice" ? false : prev.isChecked
+      };
+      saveState();
+    }
+
+    function checkShortAnswer(qId) {
+      const mode = appState.mode;
+      const q = QUESTION_BANK[mode].find(item => item.id === qId);
+      const inputEl = document.getElementById("short-answer-input");
+      const val = inputEl ? inputEl.value.trim() : "";
+      if (!val) {
+        showToast("Tuliskan jawaban singkatmu terlebih dahulu!", "warning");
+        return;
+      }
+      const isCorrect = checkShortAnswerMatch(val, q.acceptedAnswers);
+      appState.answers[mode][qId] = {
+        userAnswer: val,
+        isChecked: true,
+        isCorrect,
+        score: isCorrect ? 100 : 0
+      };
+      saveState();
+      renderApp();
+    }
+
+    function handleEssayInput(qId, val) {
+      const mode = appState.mode;
+      const prev = appState.answers[mode][qId] || {};
+      appState.answers[mode][qId] = {
+        ...prev,
+        userAnswer: val
+      };
+      saveState();
+    }
+
+    function insertCharToInput(elId, charStr) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const start = el.selectionStart || el.value.length;
+      const end = el.selectionEnd || el.value.length;
+      el.value = el.value.substring(0, start) + charStr + el.value.substring(end);
+      el.focus();
+      el.selectionStart = el.selectionEnd = start + charStr.length;
+      el.dispatchEvent(new Event("input"));
+    }
+
+    function toggleSelfAssessment(qId) {
+      const mode = appState.mode;
+      const q = QUESTION_BANK[mode].find(item => item.id === qId);
+      const prev = appState.answers[mode][qId] || {};
+      const checkedIndices = prev.selfCheckedIndices || [];
+      const score = Math.round((checkedIndices.length / q.keyConcepts.length) * 100);
+      appState.answers[mode][qId] = {
+        ...prev,
+        userAnswer: document.getElementById("essay-answer-textarea")?.value || prev.userAnswer || "",
+        isChecked: true,
+        isCorrect: score >= 70,
+        score,
+        selfCheckedIndices: checkedIndices
+      };
+      saveState();
+      renderApp();
+    }
+
+    function toggleConceptCheck(qId, conceptIdx) {
+      const mode = appState.mode;
+      const q = QUESTION_BANK[mode].find(item => item.id === qId);
+      const prev = appState.answers[mode][qId] || {};
+      let indices = [...(prev.selfCheckedIndices || [])];
+      if (indices.includes(conceptIdx)) {
+        indices = indices.filter(i => i !== conceptIdx);
+      } else {
+        indices.push(conceptIdx);
+      }
+      const score = Math.round((indices.length / q.keyConcepts.length) * 100);
+      appState.answers[mode][qId] = {
+        ...prev,
+        isChecked: true,
+        isCorrect: score >= 70,
+        score,
+        selfCheckedIndices: indices
+      };
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 8. GEMINI API INTEGRATION (AUTO-DISCOVERY ANTI-404 & CONNECTION TEST)
+    // =========================================================================
+    let cachedDetectedModels = null;
+    let cachedForKey = "";
+
+    async function getAvailableGeminiModels(apiKey) {
+      const cleanKey = (apiKey || "").replace(/\s+/g, "").trim();
+      if (cachedDetectedModels && cachedForKey === cleanKey && cachedDetectedModels.length > 0) {
+        return cachedDetectedModels;
+      }
+
+      const preferredOrder = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite"
+      ];
+
+      try {
+        const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`;
+        const res = await fetch(listUrl);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const msg = errData?.error?.message || `HTTP ${res.status}`;
+          if (res.status === 400 || res.status === 403) {
+            throw new Error(`API Key ditolak oleh Google (${msg}). Pastikan API Key valid dan Generative Language API aktif.`);
+          }
+          return preferredOrder;
+        }
+
+        const data = await res.json();
+        const available = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map(m => m.name.replace(/^models\//, ""));
+
+        if (available.length === 0) {
+          return preferredOrder;
+        }
+
+        const matchedPreferred = preferredOrder.filter(p => available.includes(p));
+        const otherFlash = available.filter(m =>
+          m.includes("flash") &&
+          !m.includes("8b") &&
+          !m.includes("tts") &&
+          !m.includes("image") &&
+          !m.includes("live") &&
+          !matchedPreferred.includes(m)
+        );
+        const otherGemini = available.filter(m =>
+          m.startsWith("gemini-") &&
+          !matchedPreferred.includes(m) &&
+          !otherFlash.includes(m)
+        );
+
+        const finalModels = [...new Set([...matchedPreferred, ...otherFlash, ...otherGemini])];
+        cachedDetectedModels = finalModels;
+        cachedForKey = cleanKey;
+        return finalModels;
+      } catch (err) {
+        if (err.message && err.message.includes("API Key ditolak")) {
+          throw err;
+        }
+        return preferredOrder;
+      }
+    }
+
+    async function callGeminiWithFallback(promptText, expectJson = false, overrideKey = null) {
+      const apiKey = (overrideKey !== null ? overrideKey : getApiKey()).replace(/\s+/g, "").trim();
+      if (!apiKey) {
+        throw new Error("API Key belum diisi di menu Pengaturan (⚙️).");
+      }
+
+      const models = await getAvailableGeminiModels(apiKey);
+      let lastError = null;
+
+      for (const model of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const payload = {
+            contents: [{ parts: [{ text: promptText }] }]
+          };
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            const apiMsg = errBody?.error?.message || `HTTP Error ${res.status}`;
+
+            if (res.status === 400 && apiMsg.toLowerCase().includes("api key")) {
+              throw new Error("API Key tidak valid. Periksa kembali kunci dari Google AI Studio.");
+            }
+            if (res.status === 429) {
+              throw new Error(`Kuota API habis sementara (429): ${apiMsg}`);
+            }
+            if (res.status === 404) {
+              lastError = new Error(`Model ${model} tidak tersedia (404).`);
+              continue;
+            }
+            lastError = new Error(`${model}: ${apiMsg}`);
+            continue;
+          }
+
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (!rawText) {
+            lastError = new Error(`Respons kosong dari model ${model}.`);
+            continue;
+          }
+
+          if (expectJson) {
+            const cleaned = rawText
+              .replace(/^[\s\S]*?```(?:json)?\s*/i, "")
+              .replace(/\s*```[\s\S]*$/i, "")
+              .trim();
+            const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+            const jsonStr = jsonMatch ? jsonMatch[0] : cleaned;
+            return { data: JSON.parse(jsonStr), modelUsed: model };
+          }
+          return { data: rawText, modelUsed: model };
+        } catch (err) {
+          if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
+            throw new Error("Koneksi jaringan ke Google Gemini API terblokir (kemungkinan oleh sandbox pratinjau iframe). Silakan unduh index.html dan buka langsung di browser lokal.");
+          }
+          lastError = err;
+          if (err.message.includes("API Key tidak valid") || err.message.includes("Kuota API habis")) {
+            throw err;
+          }
+        }
+      }
+      throw lastError || new Error("Gagal terhubung ke semua model Gemini yang tersedia.");
+    }
+
+    async function testGeminiApiKey() {
+      const inputVal = document.getElementById("apikey-input").value.replace(/\s+/g, "").trim();
+      const testBox = document.getElementById("apikey-test-result");
+      const btn = document.getElementById("btn-test-apikey");
+
+      if (!inputVal) {
+        testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-amber-50 border-amber-200 text-amber-900";
+        testBox.innerHTML = "⚠️ Masukkan Gemini API Key terlebih dahulu pada kolom di atas sebelum melakukan tes koneksi.";
+        testBox.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> Menguji Koneksi...`;
+      testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-slate-50 border-slate-200 text-slate-700";
+      testBox.innerHTML = "Menghubungi server Google Gemini & mendeteksi model aktif...";
+      testBox.classList.remove("hidden");
+
+      try {
+        cachedDetectedModels = null;
+        cachedForKey = "";
+        const result = await callGeminiWithFallback("Balas dengan satu kata: Wilujeng", false, inputVal);
+        localStorage.setItem(API_KEY_STORAGE, inputVal);
+        updateApiStatusDot();
+
+        const detectedList = (cachedDetectedModels || [result.modelUsed]).slice(0, 4).join(", ");
+        testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900";
+        testBox.innerHTML = `✅ <strong>Terhubung & Tersimpan!</strong><br>Model aktif yang dipakai: <code class="px-1.5 py-0.5 rounded bg-emerald-100 font-bold">${escapeHtml(result.modelUsed)}</code><br><span class="text-[11px] text-emerald-800">Model terdeteksi: ${escapeHtml(detectedList)}</span>`;
+      } catch (err) {
+        testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
+        testBox.innerHTML = `❌ <strong>Koneksi Gagal:</strong> ${escapeHtml(err.message)}`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>🔌</span> Tes Koneksi API Key`;
+      }
+    }
+
+    async function triggerEssayEvaluation(qId) {
+      const mode = appState.mode;
+      const q = QUESTION_BANK[mode].find(item => item.id === qId);
+      const textarea = document.getElementById("essay-answer-textarea");
+      const userAnswer = textarea ? textarea.value.trim() : "";
+
+      if (!userAnswer) {
+        showToast("Tuliskan jawaban esaimu terlebih dahulu sebelum dinilai!", "warning");
+        return;
+      }
+
+      const btn = document.getElementById(`btn-eval-essay-${qId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="animate-spin">⏳</span> Menilai Jawaban...`;
+      }
+
+      await evaluateEssayWithGemini(mode, q, userAnswer, false);
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨</span> Periksa & Nilai dengan AI`;
+      }
+    }
+
+    async function evaluateEssayWithGemini(mode, q, userAnswer, silent = false) {
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        if (!silent) {
+          showToast("API Key belum diatur. Menampilkan mode Penilaian Mandiri (Self-Assessment).", "info");
+        }
+        toggleSelfAssessment(q.id);
+        return;
+      }
+
+      const prompt = `
+Anda adalah guru Bahasa Sunda kelas 3 SD yang ramah, bijak, dan mendidik.
+Evaluasi jawaban esai siswa berikut secara semantik (berdasarkan esensi makna, bukan pencocokan kata persis).
+
+Pertanyaan: ${q.question.replace(/<[^>]*>/g, "")}
+Jawaban Model Referensi: ${q.modelAnswer}
+Rubrik Konsep Kunci:
+${q.keyConcepts.map((c, i) => `${i + 1}. ${c}`).join("\n")}
+
+Jawaban Siswa: "${userAnswer}"
+
+Kembalikan HANYA objek JSON valid tanpa markdown dengan struktur persis berikut:
+{
+  "score": <angka 0 sampai 100>,
+  "correctPoints": "<penjelasan singkat poin yang sudah tepat dari jawaban siswa>",
+  "missedPoints": "<penjelasan konsep penting yang masih terlewat atau 'Tidak ada, semua konsep sudah tercakup!'>",
+  "constructiveFeedback": "<umpan balik hangat untuk anak kelas 3 SD beserta contoh kalimat jawaban ideal>"
+}`;
+
+      try {
+        const responseObj = await callGeminiWithFallback(prompt, true);
+        const result = responseObj.data;
+        const numericScore = Math.max(0, Math.min(100, Number(result.score) || 0));
+
+        const tickCount = Math.round((numericScore / 100) * q.keyConcepts.length);
+        const autoIndices = Array.from({ length: tickCount }, (_, i) => i);
+
+        appState.answers[mode][q.id] = {
+          userAnswer,
+          isChecked: true,
+          isCorrect: numericScore >= 70,
+          score: numericScore,
+          aiFeedback: {
+            modelUsed: responseObj.modelUsed,
+            correctPoints: result.correctPoints || "-",
+            missedPoints: result.missedPoints || "-",
+            constructiveFeedback: result.constructiveFeedback || "-"
+          },
+          selfCheckedIndices: autoIndices
+        };
+        saveState();
+        if (!silent) {
+          renderApp();
+          showToast(`Penilaian AI selesai (${responseObj.modelUsed})! Skor esai: ${numericScore}/100`, "success");
+        }
+      } catch (err) {
+        console.error("Evaluasi AI gagal:", err);
+        if (!silent) {
+          showToast(`Gagal menilai via AI (${err.message}). Beralih ke Penilaian Mandiri.`, "warning");
+          toggleSelfAssessment(q.id);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. TUTOR AI DRAWER LOGIC
+    // =========================================================================
+    function openTutorPanel() {
+      const mode = appState.mode;
+      const idx = appState.currentIndex[mode] || 0;
+      const q = QUESTION_BANK[mode][idx];
+      document.getElementById("tutor-q-label").textContent = `Soal No. ${q.num} (${q.theme})`;
+      document.getElementById("tutor-modal").classList.remove("hidden");
+    }
+
+    function closeTutorPanel() {
+      document.getElementById("tutor-modal").classList.add("hidden");
+    }
+
+    function sendQuickTutorPrompt(text) {
+      document.getElementById("tutor-input").value = text;
+      handleTutorSubmit(new Event("submit"));
+    }
+
+    async function handleTutorSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById("tutor-input");
+      const userMsg = inputEl.value.trim();
+      if (!userMsg) return;
+
+      const messagesBox = document.getElementById("tutor-messages");
+      messagesBox.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs max-w-[85%] leading-relaxed shadow-xs">
+            ${escapeHtml(userMsg)}
+          </div>
+        </div>
+      `;
+      inputEl.value = "";
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+
+      const mode = appState.mode;
+      const idx = appState.currentIndex[mode] || 0;
+      const q = QUESTION_BANK[mode][idx];
+      const rec = appState.answers[mode][q.id] || {};
+
+      const loadingId = "tutor-loading-" + Date.now();
+      messagesBox.innerHTML += `
+        <div id="${loadingId}" class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3 text-xs text-slate-500 italic">
+          Tutor AI nuju mikir sakedap... ⏳
+        </div>
+      `;
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+
+      if (!getApiKey()) {
+        document.getElementById(loadingId)?.remove();
+        messagesBox.innerHTML += `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-2 leading-relaxed">
+            <p><strong>⚙️ API Key Belum Diatur:</strong> Untuk mengobrol langsung dengan Tutor AI, masukkan Gemini API Key pada menu pengaturan (⚙️) di pojok kanan atas.</p>
+            <p><strong>Petunjuk Materi Soal Ini:</strong> ${q.theory}</p>
+          </div>
+        `;
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+        return;
+      }
+
+      const contextPrompt = `
+Anda adalah Tutor AI Bahasa Sunda untuk siswa kelas 3 SD. Gunakan bahasa Indonesia yang hangat, ramah anak, diselingi sapaan/kosakata Bahasa Sunda yang sopan (seperti "Wilujeng", "Alus pisan", "Hayu urang diajar").
+Jangan langsung membocorkan kunci jawaban secara mentah jika siswa belum menjawab, berikan bimbingan langkah demi langkah!
+
+Konteks Soal:
+- Nomor & Tema: Soal No. ${q.num} (${q.theme})
+- Pertanyaan: ${q.question.replace(/<[^>]*>/g, "")}
+- Jawaban Siswa Saat Ini: ${rec.userAnswer !== undefined ? JSON.stringify(rec.userAnswer) : "Belum menjawab"}
+- Konsep Teori Kisi-Kisi: ${q.theory}
+
+Pertanyaan Siswa: "${userMsg}"
+Jawablah secara ringkas (maksimal 3 paragraf pendek), jelas, dan mudah dipahami anak kelas 3 SD.`;
+
+      try {
+        const replyObj = await callGeminiWithFallback(contextPrompt, false);
+        const reply = replyObj.data;
+        document.getElementById(loadingId)?.remove();
+        messagesBox.innerHTML += `
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3.5 text-xs text-slate-700 leading-relaxed shadow-xs whitespace-pre-line">
+            ${escapeHtml(reply)}
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById(loadingId)?.remove();
+        messagesBox.innerHTML += `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-800">
+            Punten, aya gangguan sambungan ka Gemini AI (${escapeHtml(err.message)}).
+          </div>
+        `;
+      }
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    // =========================================================================
+    // 10. RESULTS SUMMARY, ANALYTICS CHART & FULL REVIEW
+    // =========================================================================
+    function showResultsSummary() {
+      const mode = appState.mode;
+      const questions = QUESTION_BANK[mode];
+      const ansMap = appState.answers[mode];
+
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      let esaiScoreSum = 0;
+
+      const themeStats = {};
+
+      questions.forEach(q => {
+        if (!themeStats[q.theme]) {
+          themeStats[q.theme] = { total: 0, earned: 0 };
+        }
+        themeStats[q.theme].total += 100;
+
+        const rec = ansMap[q.id];
+        let itemScore = 0;
+        if (q.type === "pg") {
+          if (rec && rec.userAnswer === q.correctIndex) {
+            pgCorrect++;
+            itemScore = 100;
+          }
+        } else if (q.type === "isian") {
+          if (rec && rec.isCorrect) {
+            isianCorrect++;
+            itemScore = 100;
+          }
+        } else if (q.type === "esai") {
+          itemScore = rec && typeof rec.score === "number" ? rec.score : 0;
+          esaiScoreSum += itemScore;
+        }
+        themeStats[q.theme].earned += itemScore;
+      });
+
+      const pgPoints = (pgCorrect / 15) * 45;
+      const isianPoints = (isianCorrect / 10) * 30;
+      const esaiPoints = (esaiScoreSum / 500) * 25;
+      const finalScore = Math.round(pgPoints + isianPoints + esaiPoints);
+
+      const resultsSection = document.getElementById("results-view");
+      const workspace = document.getElementById("quiz-workspace");
+      workspace.classList.add("hidden");
+      resultsSection.classList.remove("hidden");
+
+      const predicate = finalScore >= 85 ? "Sangat Baik (Istimewa 🌟)" :
+                        finalScore >= 70 ? "Baik (Tuntas 👍)" :
+                        "Perlu Latihan Lagi 💪";
+
+      resultsSection.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                ${mode === "practice" ? "Rapor Mode Latihan (Set 1)" : "Hasil Simulasi Ujian (Set 2)"}
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-2">
+                Rekapitulasi Nilai Bahasa Sunda Kelas 3
+              </h2>
+            </div>
+            <button type="button" onclick="hideResultsSummary()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              ← Kembali ke Kartu Soal
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white">
+              <p class="text-xs text-emerald-100 font-semibold">Nilai Akhir (Skala 100)</p>
+              <p class="font-display font-extrabold text-3xl sm:text-4xl mt-1">${finalScore}</p>
+              <p class="text-[11px] text-amber-300 font-bold mt-1">${predicate}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Pilihan Ganda (Bobot 45%)</p>
+              <p class="font-display font-extrabold text-2xl text-slate-800 mt-1">${pgCorrect} / 15</p>
+              <p class="text-[11px] text-emerald-600 font-bold mt-1">Poin: ${pgPoints.toFixed(1)}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Isian Singkat (Bobot 30%)</p>
+              <p class="font-display font-extrabold text-2xl text-slate-800 mt-1">${isianCorrect} / 10</p>
+              <p class="text-[11px] text-emerald-600 font-bold mt-1">Poin: ${isianPoints.toFixed(1)}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Uraian / Esai (Bobot 25%)</p>
+              <p class="font-display font-extrabold text-2xl text-slate-800 mt-1">${Math.round(esaiScoreSum / 5)}%</p>
+              <p class="text-[11px] text-indigo-600 font-bold mt-1">Poin: ${esaiPoints.toFixed(1)}</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <h3 class="font-display font-extrabold text-sm text-slate-800 mb-3">
+              📊 Grafik Penguasaan Materi per Tema Kisi-Kisi
+            </h3>
+            <div class="h-64 w-full">
+              <canvas id="themeMasteryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-display font-extrabold text-base text-slate-800">
+              📋 Rincian Indikator Kisi-Kisi & Kunci Pembahasan (30 Soal)
+            </h3>
+            <div class="space-y-3">
+              ${questions.map((q, idx) => {
+                const rec = ansMap[q.id] || {};
+                let statusBadge = `<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold">Belum Dijawab</span>`;
+                let userAnsText = "-";
+                let keyText = "";
+
+                if (q.type === "pg") {
+                  keyText = q.options[q.correctIndex];
+                  if (rec.userAnswer !== undefined) {
+                    userAnsText = q.options[rec.userAnswer];
+                    statusBadge = rec.userAnswer === q.correctIndex
+                      ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar ✓</span>`
+                      : `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold">Salah ✕</span>`;
+                  }
+                } else if (q.type === "isian") {
+                  keyText = q.modelAnswer;
+                  if (rec.userAnswer) {
+                    userAnsText = escapeHtml(rec.userAnswer);
+                    statusBadge = rec.isCorrect
+                      ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar ✓</span>`
+                      : `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold">Kurang Tepat</span>`;
+                  }
+                } else {
+                  keyText = q.modelAnswer;
+                  if (rec.userAnswer) {
+                    userAnsText = escapeHtml(rec.userAnswer);
+                    const sc = typeof rec.score === "number" ? rec.score : 0;
+                    statusBadge = `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold">Skor Esai: ${sc}/100</span>`;
+                  }
+                }
+
+                return `
+                  <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-300 transition space-y-1.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-slate-800">No. ${q.num} (Kisi #${q.kisiNo})</span>
+                        <span class="text-slate-400">•</span>
+                        <span class="text-amber-800 font-semibold">${q.theme}</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        ${statusBadge}
+                        <button type="button" onclick="jumpToQuestionFromReport(${idx})" class="text-indigo-600 hover:underline font-bold">
+                          Buka Soal →
+                        </button>
+                      </div>
+                    </div>
+                    <p class="text-slate-700 font-medium">${q.question}</p>
+                    <p class="text-slate-500">Jawabanmu: <strong class="text-slate-800">${userAnsText}</strong> | Kunci: <strong class="text-emerald-700">${keyText}</strong></p>
+                    <p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-lg">
+                      <strong>Indikator:</strong> ${q.indicator}
+                    </p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById("themeMasteryChart");
+      if (ctx && window.Chart) {
+        if (themeChartInstance) themeChartInstance.destroy();
+        const labels = Object.keys(themeStats).map(t => t.replace(/^Tema \d+:\s*/, ""));
+        const percentages = Object.values(themeStats).map(st => Math.round((st.earned / st.total) * 100));
+
+        themeChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{
+              label: "Penguasaan Materi (%)",
+              data: percentages,
+              backgroundColor: ["#f59e0b", "#0ea5e9", "#10b981", "#8b5cf6", "#f43f5e"],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+    }
+
+    function hideResultsSummary() {
+      document.getElementById("results-view").classList.add("hidden");
+      document.getElementById("quiz-workspace").classList.remove("hidden");
+    }
+
+    function jumpToQuestionFromReport(idx) {
+      appState.currentIndex[appState.mode] = idx;
+      saveState();
+      hideResultsSummary();
+      renderApp();
+    }
+
+    function navigateQuestion(delta) {
+      const mode = appState.mode;
+      const total = QUESTION_BANK[mode].length;
+      const nextIdx = Math.max(0, Math.min(total - 1, (appState.currentIndex[mode] || 0) + delta));
+      appState.currentIndex[mode] = nextIdx;
+      saveState();
+      renderApp();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      if (appState.mode === "exam" && appState.examStatus.started && !appState.examStatus.finished) {
+        startExamTimer();
+      }
+      renderApp();
+    });
+  </script>
+</body>
+</html>
