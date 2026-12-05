@@ -406,101 +406,25 @@
         <input id="apikey-input" type="password" placeholder="AIzaSy..."
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
       </div>
+      <div id="apikey-test-result" class="hidden rounded-xl p-3 text-xs leading-relaxed border"></div>
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
-        <strong>Catatan Mode Tanpa API Key:</strong> Jika API Key belum diisi, soal Esai tetap dapat dinilai menggunakan mode <em>Self-Assessment</em> (checklist konsep kunci & jawaban model).
+        <strong>Catatan Mode Tanpa API Key:</strong> Jika API Key belum diisi, soal Esai tetap dapat dinilai menggunakan mode <em>Self-Assessment</em> (checklist konsep kunci & jawaban model). Jika dijalankan di dalam <em>iframe</em> pratinjau yang memblokir jaringan, unduh <code>index.html</code> dan buka langsung di browser lokal.
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="clearApiKey()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">
-          Hapus Key
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" id="btn-test-apikey" onclick="testGeminiApiKey()"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5">
+          <span>🔌</span> Tes Koneksi API Key
         </button>
-        <button onclick="closeApiKeyModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">
-          Batal
-        </button>
-        <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
-          Simpan API Key
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 fade-in">
-      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
-        🔄
-      </div>
-      <div class="text-center space-y-1.5">
-        <h3 class="font-display font-extrabold text-lg text-slate-800">Reset Semua Progres?</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Seluruh jawaban, skor latihan, dan riwayat simulasi ujian akan dihapus dari penyimpanan browser. Pengaturan API Key tidak akan dihapus.
-        </p>
-      </div>
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-          Batal
-        </button>
-        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">
-          Ya, Reset Sekarang
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SUBMIT EXAM CONFIRMATION MODAL ==================== -->
-  <div id="submit-exam-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 fade-in">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
-        🏁
-      </div>
-      <div class="text-center space-y-1.5">
-        <h3 class="font-display font-extrabold text-lg text-slate-800">Kumpulkan Simulasi Ujian?</h3>
-        <p id="submit-exam-summary-text" class="text-xs text-slate-600 leading-relaxed">
-          Pastikan semua soal telah diisi sebelum mengakhiri ujian.
-        </p>
-      </div>
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="closeSubmitExamModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-          Lanjut Mengerjakan
-        </button>
-        <button onclick="finishExam()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
-          Kumpulkan & Nilai
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SILABUS & KISI-KISI MODAL ==================== -->
-  <div id="silabus-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-in">
-      <div class="p-5 bg-emerald-800 text-white flex items-center justify-between">
-        <div>
-          <h3 class="font-display font-extrabold text-base sm:text-lg">Pemetaan Materi & Kisi-Kisi ASAS Ganjil</h3>
-          <p class="text-xs text-emerald-200">Mata Pelajaran Bahasa Sunda Kelas 3 SD (30 Indikator Lengkap)</p>
-        </div>
-        <button onclick="closeSilabusModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white text-lg">✕</button>
-      </div>
-      <div class="p-5 overflow-y-auto custom-scrollbar space-y-4 text-xs text-slate-700">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-            <h4 class="font-bold text-amber-900 mb-1">Tema 1: Kawih & Ungkapan Perasaan</h4>
-            <p class="text-amber-800/90">PG No. 1–5 & Isian No. 1 (Kisi No. 21). Memahami isi kawih anak Sunda, menghitung baris (<em>padalisan</em>), mengidentifikasi rasa gelisah (<em>hariwang</em>), tokoh gembira, judul lagu, dan makna nasihat.</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
-            <h4 class="font-bold text-sky-900 mb-1">Tema 2: Kecap Pananya & Tata Tulis</h4>
-            <p class="text-sky-800/90">PG No. 6–8 & Isian No. 2 (Kisi No. 22). Penggunaan kata tanya (<em>saha, iraha, di mana, naon, kunaon, sabaraha</em>), dialog tanya jawab, huruf kapital awal kalimat, dan tanda titik.</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <h4 class="font-bold text-emerald-900 mb-1">Tema 3: Olahraga & Kawih Badminton</h4>
-            <p class="text-emerald-800/90">PG No. 9–11, Isian No. 3 (Kisi No. 23), & Esai No. 2 (Kisi No. 32). Mengenal olahraga badminton, peralatan (rakét, kok, nét), bahan baku kok (bulu entog), dan menyusun lirik kawih badminton.</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200">
-            <h4 class="font-bold text-purple-900 mb-1">Tema 4: Sinonim, Antonim & Rajékan Dwimurni</h4>
-            <p class="text-purple-800/90">PG No. 12–15 & Isian No. 6–10 (Kisi No. 26–30). Persamaan kata (<em>sasaruaan kecap</em>), lawan kata (<em>lalawanan kecap</em>), serta kata ulang utuh (<em>kecap rajékan dwimurni</em>).</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 md:col-span-2">
-            <h4 class="font-bold text-rose-900 mb-1">Tema 5: Pikét Kelas & Gotong Royong</h4>
-            <p class="text-rose-800/90">Isian No. 4–5 (Kisi No. 24–25) & Esai No. 1, 3, 4, 5 (Kisi No. 31, 33–35). Kegiatan kebersihan kelas, definisi gotong royong, arti kosakata <em>sauyunan/sabilulungan</em>, peralatan pikét kelas, serta tugas berkelompok.</p>
-          </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">
+            Hapus
+          </button>
+          <button onclick="closeApiKeyModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">
+            Batal
+          </button>
+          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+            Simpan
+          </button>
         </div>
       </div>
     </div>
@@ -1864,19 +1788,28 @@
 
     function openApiKeyModal() {
       document.getElementById("apikey-input").value = getApiKey();
+      const testBox = document.getElementById("apikey-test-result");
+      if (testBox) {
+        testBox.classList.add("hidden");
+        testBox.innerHTML = "";
+      }
       document.getElementById("apikey-modal").classList.remove("hidden");
     }
     function closeApiKeyModal() { document.getElementById("apikey-modal").classList.add("hidden"); }
     function saveApiKey() {
-      const val = document.getElementById("apikey-input").value.trim();
+      const val = document.getElementById("apikey-input").value.replace(/\s+/g, "").trim();
       localStorage.setItem(API_KEY_STORAGE, val);
+      cachedDetectedModels = null;
       updateApiStatusDot();
       closeApiKeyModal();
       showToast(val ? "Gemini API Key berhasil disimpan!" : "API Key kosong (Mode Self-Assessment aktif).", "success");
     }
     function clearApiKey() {
       localStorage.removeItem(API_KEY_STORAGE);
+      cachedDetectedModels = null;
       document.getElementById("apikey-input").value = "";
+      const testBox = document.getElementById("apikey-test-result");
+      if (testBox) testBox.classList.add("hidden");
       updateApiStatusDot();
       closeApiKeyModal();
       showToast("API Key dihapus dari browser.", "info");
@@ -1886,58 +1819,179 @@
     function closeSilabusModal() { document.getElementById("silabus-modal").classList.add("hidden"); }
 
     // =========================================================================
-    // 5. MODE SWITCHING & EXAM TIMER LOGIC
+    // 8. GEMINI API INTEGRATION (AUTO-DISCOVERY ANTI-404 & CONNECTION TEST)
     // =========================================================================
-    function switchMode(newMode) {
-      appState.mode = newMode;
-      saveState();
-      hideResultsSummary();
+    let cachedDetectedModels = null;
+    let cachedForKey = "";
 
-      if (newMode === "exam") {
-        if (!appState.examStatus.started && !appState.examStatus.finished) {
-          appState.examStatus.started = true;
-          appState.examStatus.secondsRemaining = 3600;
-          saveState();
-        }
-        if (appState.examStatus.started && !appState.examStatus.finished) {
-          startExamTimer();
-        }
-      } else {
-        if (examTimerInterval) clearInterval(examTimerInterval);
+    async function getAvailableGeminiModels(apiKey) {
+      const cleanKey = (apiKey || "").replace(/\s+/g, "").trim();
+      if (cachedDetectedModels && cachedForKey === cleanKey && cachedDetectedModels.length > 0) {
+        return cachedDetectedModels;
       }
 
-      renderApp();
+      const preferredOrder = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite"
+      ];
+
+      try {
+        const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`;
+        const res = await fetch(listUrl);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const msg = errData?.error?.message || `HTTP ${res.status}`;
+          if (res.status === 400 || res.status === 403) {
+            throw new Error(`API Key ditolak oleh Google (${msg}). Pastikan API Key valid dan Generative Language API aktif.`);
+          }
+          return preferredOrder;
+        }
+
+        const data = await res.json();
+        const available = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map(m => m.name.replace(/^models\//, ""));
+
+        if (available.length === 0) {
+          return preferredOrder;
+        }
+
+        // Prioritaskan model flash terbaru yang benar-benar tersedia di akun API Key pengguna
+        const matchedPreferred = preferredOrder.filter(p => available.includes(p));
+        const otherFlash = available.filter(m =>
+          m.includes("flash") &&
+          !m.includes("8b") &&
+          !m.includes("tts") &&
+          !m.includes("image") &&
+          !m.includes("live") &&
+          !matchedPreferred.includes(m)
+        );
+        const otherGemini = available.filter(m =>
+          m.startsWith("gemini-") &&
+          !matchedPreferred.includes(m) &&
+          !otherFlash.includes(m)
+        );
+
+        const finalModels = [...new Set([...matchedPreferred, ...otherFlash, ...otherGemini])];
+        cachedDetectedModels = finalModels;
+        cachedForKey = cleanKey;
+        return finalModels;
+      } catch (err) {
+        if (err.message && err.message.includes("API Key ditolak")) {
+          throw err;
+        }
+        return preferredOrder;
+      }
     }
 
-    function startExamTimer() {
-      if (examTimerInterval) clearInterval(examTimerInterval);
-      updateTimerDisplay();
-      examTimerInterval = setInterval(() => {
-        if (appState.mode !== "exam" || appState.examStatus.finished) {
-          clearInterval(examTimerInterval);
-          return;
+    async function callGeminiWithFallback(promptText, expectJson = false, overrideKey = null) {
+      const apiKey = (overrideKey !== null ? overrideKey : getApiKey()).replace(/\s+/g, "").trim();
+      if (!apiKey) {
+        throw new Error("API Key belum diisi di menu Pengaturan (⚙️).");
+      }
+
+      const models = await getAvailableGeminiModels(apiKey);
+      let lastError = null;
+
+      for (const model of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const payload = {
+            contents: [{ parts: [{ text: promptText }] }]
+          };
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            const apiMsg = errBody?.error?.message || `HTTP Error ${res.status}`;
+
+            if (res.status === 400 && apiMsg.toLowerCase().includes("api key")) {
+              throw new Error("API Key tidak valid. Periksa kembali kunci dari Google AI Studio.");
+            }
+            if (res.status === 429) {
+              throw new Error(`Kuota API habis sementara (429): ${apiMsg}`);
+            }
+            if (res.status === 404) {
+              lastError = new Error(`Model ${model} tidak tersedia (404).`);
+              continue;
+            }
+            lastError = new Error(`${model}: ${apiMsg}`);
+            continue;
+          }
+
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (!rawText) {
+            lastError = new Error(`Respons kosong dari model ${model}.`);
+            continue;
+          }
+
+          if (expectJson) {
+            const cleaned = rawText
+              .replace(/^[\s\S]*?```(?:json)?\s*/i, "")
+              .replace(/\s*```[\s\S]*$/i, "")
+              .trim();
+            // Fallback ekstraksi blok JSON kurung kurawal terluar jika masih ada teks pengantar
+            const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+            const jsonStr = jsonMatch ? jsonMatch[0] : cleaned;
+            return { data: JSON.parse(jsonStr), modelUsed: model };
+          }
+          return { data: rawText, modelUsed: model };
+        } catch (err) {
+          if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
+            throw new Error("Koneksi jaringan ke Google Gemini API terblokir (kemungkinan oleh sandbox pratinjau iframe). Silakan unduh index.html dan buka langsung di browser lokal.");
+          }
+          lastError = err;
+          if (err.message.includes("API Key tidak valid") || err.message.includes("Kuota API habis")) {
+            throw err;
+          }
         }
-        appState.examStatus.secondsRemaining -= 1;
-        if (appState.examStatus.secondsRemaining <= 0) {
-          appState.examStatus.secondsRemaining = 0;
-          clearInterval(examTimerInterval);
-          saveState();
-          showToast("Waktu simulasi ujian 60 menit telah habis!", "warning");
-          finishExam();
-          return;
-        }
-        updateTimerDisplay();
-        if (appState.examStatus.secondsRemaining % 5 === 0) saveState();
-      }, 1000);
+      }
+      throw lastError || new Error("Gagal terhubung ke semua model Gemini yang tersedia.");
     }
 
-    function updateTimerDisplay() {
-      const sec = Math.max(0, appState.examStatus.secondsRemaining);
-      const mins = Math.floor(sec / 60);
-      const remSec = sec % 60;
-      const el = document.getElementById("exam-timer-display");
-      if (el) {
-        el.textContent = `${String(mins).padStart(2, "0")}:${String(remSec).padStart(2, "0")}`;
+    async function testGeminiApiKey() {
+      const inputVal = document.getElementById("apikey-input").value.replace(/\s+/g, "").trim();
+      const testBox = document.getElementById("apikey-test-result");
+      const btn = document.getElementById("btn-test-apikey");
+
+      if (!inputVal) {
+        testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-amber-50 border-amber-200 text-amber-900";
+        testBox.innerHTML = "⚠️ Masukkan Gemini API Key terlebih dahulu pada kolom di atas sebelum melakukan tes koneksi.";
+        testBox.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> Menguji Koneksi...`;
+      testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-slate-50 border-slate-200 text-slate-700";
+      testBox.innerHTML = "Menghubungi server Google Gemini & mendeteksi model aktif...";
+      testBox.classList.remove("hidden");
+
+      try {
+        cachedDetectedModels = null;
+        const result = await callGeminiWithFallback("Balas dengan satu kata: Wilujeng", false, inputVal);
+        // Otomatis simpan jika tes berhasil
+        localStorage.setItem(API_KEY_STORAGE, inputVal);
+        updateApiStatusDot();
+
+        testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900";
+        testBox.innerHTML = `✅ <strong>Terhubung & Tersimpan!</strong><br>Model aktif yang terdeteksi: <code class="px-1.5 py-0.5 rounded bg-emerald-100 font-bold">${escapeHtml(result.modelUsed)}</code>`;
+      } catch (err) {
+        testBox.className = "rounded-xl p-3 text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
+        testBox.innerHTML = `❌ <strong>Koneksi Gagal:</strong> ${escapeHtml(err.message)}`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>🔌</span> Tes Koneksi API Key`;
       }
     }
 
@@ -2694,7 +2748,8 @@ Kembalikan HANYA objek JSON valid tanpa markdown dengan struktur persis berikut:
 }`;
 
       try {
-        const result = await callGeminiWithFallback(prompt, true);
+        const responseObj = await callGeminiWithFallback(prompt, true);
+        const result = responseObj.data;
         const numericScore = Math.max(0, Math.min(100, Number(result.score) || 0));
 
         // Auto-tick checkboxes proportionally
@@ -2803,7 +2858,8 @@ Pertanyaan Siswa: "${userMsg}"
 Jawablah secara ringkas (maksimal 3 paragraf pendek), jelas, dan mudah dipahami anak kelas 3 SD.`;
 
       try {
-        const reply = await callGeminiWithFallback(contextPrompt, false);
+        const replyObj = await callGeminiWithFallback(contextPrompt, false);
+        const reply = replyObj.data;
         document.getElementById(loadingId)?.remove();
         messagesBox.innerHTML += `
           <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3.5 text-xs text-slate-700 leading-relaxed shadow-xs whitespace-pre-line">
